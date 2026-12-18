@@ -58,6 +58,1271 @@ format:
   - metrics
 ```
 
+- [Closed-Loop Post-Training of Flow-Matching Policies for Autonomous Driving](https://arxiv.org/abs/2612.29249)
+  - Yuxiao Chen, Maximilian Igl, Peter Karkus, Alexander Naumann, Jef Packer, Bertrand Douillard, Michael Watson, Lan Feng, Boris Ivanovic, Marco Pavone
+  - Publish Date: 2026.12.17
+  - Task: Planning
+  - Datasets: [AlpaSim](https://github.com/NVlabs/alpasim)
+  - Summary：
+    - Introduces scalable, model-agnostic closed-loop training infrastructure for high-throughput post-training of large end-to-end autonomous driving policies.
+    - Shows that strong flow-matching policies can be post-trained in closed loop with Flow-GRPO and closed-loop supervised finetuning (CL-SFT), including Corrected Self-Distillation (CSD) variants E-CSD and R-CSD.
+    - In AlpaSim, R-CSD raises Alpamayo 2 Edge's average distance traveled per incident by 2.6× and improves stop-sign scenario success rate by 6× with less than 3% of the BC compute budget.
+
+- [UniPLM: Unified Physical Language Model for Autonomous Driving](https://arxiv.org/abs/2612.28074)
+  - Weixuan Qiao, Zichao Dong, Xiaolu Liu, Xin Zhan, Junbo Chen, Jianke Zhu
+  - Publish Date: 2026.12.17
+  - Task: End-to-End
+  - Datasets: [NAVSIM](https://github.com/autonomousvision/navsim), [NVIDIA PhysicalAI](https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicles)
+  - Summary：
+    - UniPLM is a unified framework that jointly integrates future scene generation, trajectory planning, and scene reasoning within a lightweight 1B-parameter VLM backbone.
+    - It introduces a Dual-Phase Spatiotemporal Fidelity Refinement strategy for future frame generation, a World Prior Injection mechanism that injects scene dynamics as priors into the Action Model, and a Physical Quantity Encoder that grounds generation and planning in physical realities.
+    - Among reinforcement-learning-free methods, the compact model achieves state-of-the-art results with an 89.7 PDM Score for closed-loop planning on NAVSIM and an FID of 6.1 for future frame generation on NVIDIA PhysicalAI, while task-specific modules avoid catastrophic forgetting.
+
+- [KART: Key-Value Adapter for Rig Transfer to Generalize a Driving VLA Across Vehicle Platforms](https://arxiv.org/abs/2612.28003)
+  - HyunSeo Jang, Seung-Hyun Kong
+  - Publish Date: 2026.12.17
+  - Task: End-to-End
+  - Summary：
+    - KART studies how the released Alpamayo 2 Edge degrades in closed loop when only the camera rig changes, with scene scores dropping from 0.953 to 0.775 for truck and 0.698 for bus rigs; image reprojection and supervised fine-tuning do not improve closed-loop driving.
+    - KART is a key-value adapter for rig transfer that adds a low-rank correction to the cached keys and values read by the frozen action expert, with 4.1M parameters learned from the model's own best samples in simulation.
+    - It improves scene score on truck-rig test scenes from 0.670 to 0.732, lowers the at-fault collision rate from 0.144 to 0.096, raises unseen bus-rig score from 0.657 to 0.710, and reduces displacement error by 37% on held-out truck scenes and 14% on a real passenger vehicle.
+
+- [SeamPrune: One Visual-Token Pruner for Any Driving VLA](https://arxiv.org/abs/2612.25979)
+  - Jiayan Deng, Zhengnan Deng, Peng Xu, Pei Long, Shaohua Wan
+  - Publish Date: 2026.12.16
+  - Project Page: [SeamPrune](https://yanyeoo.github.io/)
+  - Code: [SeamPrune](https://github.com/Yanyeoo/SeamPrune)
+  - Task: Planning
+  - Datasets: [CARLA](https://carla.org/), [NAVSIM](https://github.com/autonomousvision/navsim)
+  - Summary：
+    - SeamPrune learns visual-token importance at the vision-language interface with an 18,561-parameter MLP using 14 width-free statistics, so no language-model layer runs before pruning at test time.
+    - On all 11,576 NAVSIM scenarios, retaining half and 30% of visual tokens loses only 0.06 and 0.05 PDMS points, statistically tied with attention-reading SOTA, while achieving 1.27x and 1.45x end-to-end speedups.
+    - The same 14-d weights transfer across model scale and family, and a dimension-aligned 11-d variant supports single-frame layouts, closed-loop CARLA, and first-person games without game data.
+
+- [Agent-Guided Ensemble Planning: nuReasoning Challenge 2026 1st Place Solution](https://arxiv.org/abs/2612.24279)
+  - Weicheng Zheng, Qiao Sun, Bin Zhang, Baoyun Wang, Wenbo Wang, Fei Su, Yin Zhou, Hang Zhao
+  - Publish Date: 2026.12.15
+  - Code: [AgenticDrive](https://github.com/Tsinghua-MARS-Lab/AgenticDrive)
+  - Task: Planning
+  - Summary：
+    - Autonomous driving is multimodal, and end-to-end planners including VLA models output trajectory distributions, making selection of the best plan the core problem; pointwise averaging is unsafe when samples split into distinct maneuvers.
+    - The method averages VLA samples within a mode and uses a coding agent with tools to choose across modes, pooling 64 samples from each of five diverse VLA models and investigating scenes when the mean is far from every sample.
+    - This lifts test planning from 0.7845 with greedy selection to 0.8292, reaches 0.8373 with expanded VQA training, and ranks 1st at 0.8312.
+
+- [Argonaut: Evidence-Aware Multimodal Scenario Mining for Autonomous Driving](https://arxiv.org/abs/2612.23374)
+  - Zhijie Qiao, Xiangzhong Ye, Kunda Yang, Jiawei Wang, Henry X. Liu
+  - Publish Date: 2026.12.14
+  - Code: [Argonaut](https://michigan-traffic-lab.github.io/Argonaut/)
+  - Task: Reasoning
+  - Datasets: [Argoverse](https://www.argoverse.org/)
+  - Summary：
+    - Argonaut is an evidence-aware framework for natural-language scenario mining from multimodal autonomous vehicle driving logs.
+    - It uses an LLM planner to select retrieval pathways, combining symbolic matching for structured evidence with vision-language reasoning for visual evidence.
+    - In the CVPR 2026 Argoverse 2 Scenario Mining Challenge, Argonaut ranks first in log-level retrieval and actor-level tracking, and ablation studies show evidence-aware routing improves all four retrieval metrics.
+
+- [Reins: Agentic Autonomous Driving](https://arxiv.org/abs/2612.22840)
+  - Ellington Kirby, Elias Ramzi, Éloi Zablocki, Monika Wysoczanska, Amaia Cardiel, Andrei Bursuc, Alexandre Boulch
+  - Publish Date: 2026.12.14
+  - Project Page: [Reins](https://valeoai.github.io/Reins/)
+  - Code: [Reins](https://github.com/valeoai/Reins)
+  - Task: Planning
+  - Datasets: [CARLA](https://carla.org/), [Bench2Drive](https://github.com/Thinklab-SJTU/Bench2Drive)
+  - Summary：
+    - Reins evaluates Agentic Autonomous Driving by running a general-purpose agent on closed-loop driving benchmarks, where it observes cameras, calls perception tools, writes code, and commits to a trajectory.
+    - In CARLA, Gemini 4 Neon sets a new camera-only state-of-the-art on Bench2Drive and a new state-of-the-art on Fail2Drive long-tail scenarios, ahead of methods using sensors including LiDAR.
+    - With privileged perception every agent drives nearly perfectly, and explaining how the controller executes trajectories matters more than improving perception.
+
+- [MARCS: Multi-Agent Reasoning for CARLA Simulations of Autonomous Driving from the Waymo Open Motion Dataset](https://arxiv.org/abs/2612.22690)
+  - Nitya Narahari, Prerana Somarapu, Ayush Pandey
+  - Publish Date: 2026.12.14
+  - Task: Reasoning
+  - Datasets: [CARLA](https://carla.org/)
+  - Summary：
+    - MARCS is an end-to-end multi-agent pipeline that converts annotated real driving scenes from the Waymo Open Motion Dataset into Scenic programs for CARLA.
+    - It uses four LLM agents to specify environment, ego vehicle, surrounding vehicle, and interaction elements through YAML templates, followed by rule-based conversion and a fifth agent that writes Scenic code.
+    - Evaluated on 46 four-way junction cases, MARCS showed correct yielding in 25 of 26 yielding cases and outperformed one-shot and few-shot baseline pipelines.
+
+- [DriveRSI: Recursive Self-Improvement of World Action Models for End-to-end Autonomous Driving](https://arxiv.org/abs/2612.22613)
+  - Zhenjie Yang, Xinqi Wang, Haochen Tian, Caojun Wang, Shaofeng Zhang, Xiaosong Jia
+  - Publish Date: 2026.12.14
+  - Project Page: [DriveRSI](https://driversi.github.io/)
+  - Task: End-to-End
+  - Datasets: [NAVSIM](https://github.com/autonomousvision/navsim)
+  - Summary：
+    - DriveRSI is a recursive self-improvement framework built around a single world action model with a mixture-of-transformers architecture that uses role-specific weights for policy, simulator, and evaluator roles.
+    - It iteratively improves through failure mining and joint post-training, using GRPO on failure scenes while jointly training the evaluator on candidate trajectories and their imagined futures.
+    - With a single trajectory and no video generation at inference time, DriveRSI achieves state-of-the-art results on NAVSIM navtest, navhard, and HUGSIM.
+
+- [FORGE: Towards Adaptive Symbolic Learning for Multimodal Neuro-Symbolic System with Hierarchical Action](https://arxiv.org/abs/2612.22230)
+  - Zihao Deng, Peijun Ye, Renrui Zhang, Jinyi Huang, Yisheng Lv, Shanguang Chen
+  - Publish Date: 2026.12.14
+  - Task: Planning
+  - Datasets: [nuScenes](https://www.nuscenes.org/)
+  - Summary：
+    - FORGE is an adaptive multimodal neuro-symbolic learning paradigm that uses an expandable production-rule system as a persistent interface between multimodal perception and action generation.
+    - A four-stage auto-formalization workflow converts natural-language experience into a proposition catalog and typed production rules; at inference, a vision-language model grounds rule antecedents and a knowledge base arbitrates compatible rules to condition every denoising step of a diffusion-transformer action generator.
+    - Instantiated for autonomous-driving trajectory planning, it extracts 5,678 template-specific rules from the DriveLMM-o1 dataset and achieves average collision rates of 0.23% (UniAD metric) and 0.09% (ST-P3 metric) on the nuScenes open-loop planning benchmark.
+
+- [LaVLA: Learning Latent Reasoning from Evidence-Action Links in Autonomous Driving](https://arxiv.org/abs/2612.21471)
+  - Dongqian Guo, Yucheng Zhou, Xingtai Gui, Jikai Wang, Wencheng Han, Zhongying Qiu, Jianfei Yang, Jianbing Shen
+  - Publish Date: 2026.12.14
+  - Task: Planning
+  - Datasets: [NAVSIM](https://github.com/autonomousvision/navsim), [AlpaSim](https://github.com/NVlabs/alpasim)
+  - Summary：
+    - LaVLA learns latent reasoning for autonomous driving through supervision construction, decoder capacity control, and evidence-oriented reconstruction, avoiding explicit reasoning-text generation at inference.
+    - It constructs supervision traces centered on evidence-action links that connect visual evidence to ego actions or driving constraints, and motivates a lightweight decoder through capacity analysis and controlled experiments.
+    - Experiments on NAVSIM, PAI-AV, and AlpaSim evaluate autoregressive and planner-based trajectory outputs, achieving competitive results without future-frame visual supervision during training.
+
+- [DriveDistill: A Unified Distillation Framework for Real-Time Autonomous Driving with Vision-Language-Action Models](https://arxiv.org/abs/2612.21380)
+  - Xiangyu Huang, Zhenlin Hua, Qiaoan Shen, Han Zhou, Shounak Sural, Ragunathan Rajkumar
+  - Publish Date: 2026.12.14
+  - Project Page: [DriveDistill](https://drivedistill.github.io/)
+  - Code: [DriveDistill](https://github.com/jehrenstonemann/DriveDistill)
+  - Task: Planning
+  - Datasets: [nuScenes](https://www.nuscenes.org/), [Bench2Drive](https://github.com/Thinklab-SJTU/Bench2Drive)
+  - Summary：
+    - DriveDistill is a unified distillation framework that preserves driving and reasoning capabilities in lightweight student models while decoupling time-critical action prediction from optional post-hoc language generation.
+    - Validated across SimLingo and OmniDrive, it achieves 4.5x and 8.1x faster vision-language inference and accelerates vision-only driving by up to 60.4x and 12.3x relative to full teacher inference.
+    - On Bench2Drive, distilled vision-only SimLingo retains a driving score of 87.08 versus 87.75 for the teacher while achieving real-time inference at 17.48 ms/frame; on nuScenes, distilled OmniDrive maintains competitive planning performance and improves language commentary quality.
+
+- [Are We Testing the Target or the Stub? A Study of LLM-Generated Fuzz Harnesses for Autonomous Driving Software Stack](https://arxiv.org/abs/2612.19864)
+  - Md Wasiul Haque, Sagar Dasgupta, Mizanur Rahman, Md Rayhanur Rahman
+  - Publish Date: 2026.12.12
+  - Task: End-to-End
+  - Summary：
+    - Introduces FIDAGENT, a target-fidelity-centered framework for evaluating agentic fuzz-testing workflows, combining harness generation and repair with an independent multi-level assessment that traces artifacts from source code through compilation, binary provenance, runtime execution, and crash attribution.
+    - Demonstrates FIDAGENT on Autoware, evaluating 2,960 harnesses generated for 740 prioritized code sites using two open-weight LLMs with and without static-analysis context, finding that compiler-guided repair improves compilation success while repairs increasingly introduce local substitutes for target implementations.
+    - Reveals a gap between build success and actual target execution, with only one of 652 fuzzed harnesses reaching its designated target-file code under the evaluated linking configuration, motivating acceptance criteria that evaluate target fidelity independently of conventional build and fuzzing metrics.
+
+- [ChassisHarness: Physics-Aware Safe Coordination of Autonomous Driving and Intelligent Chassis](https://arxiv.org/abs/2612.19520)
+  - Yuan Ji, Ruihai Ma, Junzhi Zhang, Chen Lv
+  - Publish Date: 2026.12.12
+  - Task: Control
+  - Summary：
+    - ChassisHarness is a physics-aware control-theoretic harness framework for coordinating decoupled autonomous driving stacks and over-actuated intelligent chassis systems across timescales.
+    - Its deterministic safety kernel combines capability estimation, control barrier filtering, dwell-time switching stability, and latency-aware fallback while providing physical capability envelopes for semantic replanning.
+    - Closed-loop CarSim co-simulation with live open-weight LLM trials shows eliminated spin-outs, collision-free in-lane passage under inference stalls, hallucinations, and brake degradation, while remaining non-intrusive on nominal dry asphalt.
+
+- [Weight-Space Programming for Autonomous Driving: From Benchmarks to a Real Car](https://arxiv.org/abs/2612.19363)
+  - Bhanuteja Vadlamudi, Aron Distelzweig, Faris Janjoš, Andreas Look
+  - Publish Date: 2026.12.11
+  - Task: Planning
+  - Datasets: [nuScenes](https://www.nuscenes.org/)
+  - Summary：
+    - Weight-space programming (WSP) enables an LLM agent to inspect trained network weights and directly edit a few weights without gradient descent, applied to autonomous driving in open and closed loop.
+    - On nuScenes, WSP lowers UniAD's open-loop planning error by 9%, but the improvement does not carry over to closed-loop driving in HUGSIM; editing UniAD directly in HUGSIM improves held-out scenarios of the same traffic types.
+    - Edits transfer to similar traffic types but not dissimilar ones; applied to Qwen-Drive on a real 1:6 model car, edits increase starting from standstill in replay from 17% to 92% of frames and stay behind the stop line at a red light in 81% instead of 79%.
+
+- [Learning from Expert Takeovers: Adaptive Single-Stage Post-Training for Closed-Loop Autonomous Driving](https://arxiv.org/abs/2612.17955)
+  - Deqing Liu, Yinfeng Gao, Xueyi Liu, Yiqing Zhang, Xun Yang, Wenxin Wen, Zichong Gu, Dong Pan, Ningyu Che, Jie Ling, Qiankun Yu, Qichao Zhang, Dongbin Zhao
+  - Publish Date: 2026.12.11
+  - Task: End-to-End
+  - Datasets: [Bench2Drive](https://github.com/Thinklab-SJTU/Bench2Drive)
+  - Summary：
+    - Proposes Takeover-Driven Supervised-Reinforcement Fine-Tuning (TD-SRFT), an efficient single-stage post-training framework that leverages expert takeover data to address closed-loop distribution shift in end-to-end driving policies.
+    - Introduces Competence-Aware Optimization and Data Adaptation (CODA) to suppress uninformative RL updates and adapt sampling toward underperforming semantic scenarios.
+    - On Bench2Drive, TD-SRFT improves both VLA policy SimLingo and vision-action policy TFv5, with post-trained SimLingo achieving state-of-the-art performance among VLA driving methods.
+
+- [MCL-VLA: Multiple Choice Driving with Vision-Language-Action Models](https://arxiv.org/abs/2612.17896)
+  - Amaia Cardiel, Monika Wysoczańska, Sara Meziane, Ellington Kirby, Éloi Zablocki, Elias Ramzi, Eric Gaussier
+  - Publish Date: 2026.12.11
+  - Task: Planning
+  - Datasets: [Bench2Drive](https://github.com/Thinklab-SJTU/Bench2Drive), [AlpaSim](https://github.com/NVlabs/alpasim)
+  - Summary：
+    - MCL-VLA is a driving vision-language-action model trained with Multiple Choice Learning, using a short suffix of learnable queries to predict several trajectories in one forward pass and a winner-takes-all loss to create scene-adaptive anchors.
+    - Scoring queries in the same pass choose the trajectory to execute, adding only 4% more time per step than a single-trajectory model, while the hypotheses specialize by speed (fast, medium, slow) without role supervision.
+    - It achieves the highest driving score and success rate among image-only VLAs on Bench2Drive, generalizes best among image-only methods in Fail2Drive, and transfers zero-shot to real-world scenes reconstructed in AlpaSim.
+
+- [DriveVerse: Agentic Driving World Modeling for Generation, Simulation and Evaluation](https://arxiv.org/abs/2612.17071)
+  - Tianyi Yang, Chenjin Wang, Zexuan Wen, Tiangang Luo, Tianle Chen, Zihan Zhou, Jun Gao, Wenzheng Chen
+  - Publish Date: 2026.12.10
+  - Task: Planning
+  - Summary：
+    - DriveVerse is an agentic driving world model that autonomously constructs safety-critical scenarios and supports closed-loop interaction with driving policies.
+    - Built around a shared harness, it integrates VLM-based subagents, a traffic execution layer, and a controllable multi-view video generator, with an inner interaction loop for event composition, online actor control, state updates, and multi-view synthesis, plus an outer refinement loop using reference-grounded solvability assessment and experience memory.
+    - The authors construct the DriveVerse Benchmark of 90 Waymo-grounded scenarios featuring compound traffic conflicts; across 720 closed-loop rollouts, eight driving-policy configurations achieve only 20–50% success rates, exposing substantial capability gaps.
+
+- [DriveSurgeon: LLM Agents Repair Autonomous Driving Policies by Weight Space Editing](https://arxiv.org/abs/2612.16385)
+  - Zirui Li, Zhiqi Mao, Dongming Wu, Qihang Huang, Zhan Chen, Zhidong Wang, Zitong Shan, Ziwei Liu, Chen Lv
+  - Publish Date: 2026.12.10
+  - Task: End-to-End
+  - Datasets: [CARLA](https://carla.org/)
+  - Summary：
+    - DriveSurgeon is presented as the first application of weight-space programming to end-to-end autonomous driving, where an LLM agent repairs a frozen driving policy by directly editing a few weights without backpropagation or expert actions in the failing situation.
+    - In CARLA, editing 265 of the 69 million parameters of a TransFuser v6 policy raises strict success on cut-in-and-brake routes from 25.0% to 83.3%, with no route broken and 93.6% completion on 141 ordinary routes.
+    - In MetaDrive, all 18 sessions improve a policy under localization drift, and retention checks double drifted success from 21.0% to 42.9% while clean success remains 98.8%.
+
+- [GeoAuto: Output-Level Geometry Supervision for Driving VLAs](https://arxiv.org/abs/2612.15210)
+  - Feng Qiao, Wei Liu, Mingdian Liu, Chongruo Wu, Chenxi Lin, Qirui Wu, Jinyun Zhou, Yikai Wang, Yifeng Xiong, Nathan Jacobs, Jian Huang, Xianming Liu, Hang Zhang
+  - Publish Date: 2026.12.09
+  - Task: Planning
+  - Datasets: [nuScenes](https://www.nuscenes.org/), [NAVSIM](https://github.com/autonomousvision/navsim), [Bench2Drive](https://github.com/Thinklab-SJTU/Bench2Drive)
+  - Summary：
+    - GeoAuto supervises geometry at the output level: the VLM predicts a metric point map from its own visual tokens, while an occupancy expert predicts class-agnostic occupancy and scene flow.
+    - Geometry targets are built offline from LiDAR and 3D boxes, and all geometry heads are removed after training, leaving a camera-only VLA with the inputs and latency of its base model.
+    - Output-level supervision improves planning at no inference cost, whereas input- and feature-level geometry injection fail to improve planning despite added latency and memory usage.
+
+- [See Together, Understand Better, Drive Smarter: A Vision-Language Reasoning and Planning Benchmark for Cooperative Autonomous Driving](https://arxiv.org/abs/2612.14725)
+  - Ying Yuan, Wenze Zhang, Chunmian Lin, Lei Yang, Chuang Zhang, Kan Guo, Zhanwen Liu
+  - Publish Date: 2026.12.09
+  - Task: Planning
+  - Summary：
+    - Introduces CoVL-Bench, the first vision-language reasoning and planning benchmark for cooperative autonomous driving, built with a human-in-the-loop pipeline and the CoVL-QA dataset containing over 10K viewpoint-specific scene descriptions and 164K Q&A pairs.
+    - Proposes CoVL-Drive, an open-ended scene comprehension and end-to-end motion planning framework incorporating cross-view grounding and adaptive interaction modeling.
+    - Demonstrates state-of-the-art reasoning and planning performance, with relative reductions in average L2 error and collision rate of 35.8% and 95.0%, respectively.
+
+- [InteractVLA: Self-Improving Autonomous Driving through Imagined Interaction](https://arxiv.org/abs/2612.14504)
+  - Pin Tang, Guoqing Wang, Xiangxuan Ren, Haoyu Zhao, Guodongfang Zhao, Liping Hou, Chao Ma
+  - Publish Date: 2026.12.09
+  - Task: Planning
+  - Datasets: [NAVSIM](https://github.com/autonomousvision/navsim), [Bench2Drive](https://github.com/Thinklab-SJTU/Bench2Drive)
+  - Summary：
+    - InteractVLA is a framework for self-improving autonomous driving through imagined interaction, converting action-conditioned future transitions into multi-step policy-induced experience for policy optimization.
+    - It introduces an Asymmetric Action-Transition Dual Transformer for joint action generation and transition modeling in one forward pass, compact transition tokens, interaction-aware feedback, and an interaction-specific return-to-go objective under GRPO.
+    - InteractVLA achieves 93.2 PDMS on NAVSIM v1, 41.2 EPDMS on NAVHARD, and a 91.13 Driving Score on Bench2Drive, plus 88.3 PDMS under 5-second continued planning on NAVSIM.
+
+- [Scalable Rollout Generation for Generative Driving Simulators](https://arxiv.org/abs/2612.13933)
+  - Shashanka Venkataramanan, Davide Abati, Fatih Porikli, Amirhossein Habibian
+  - Publish Date: 2026.12.08
+  - Task: Planning
+  - Summary：
+    - Introduces Speculative Rendering, a rollout generation framework inspired by speculative decoding that speculates future simulation states and renders future observations in parallel with planner execution.
+    - Uses a verifier to check whether speculated states remain sufficiently close to realized states, discarding speculative renders and resynchronizing simulator state when divergence exceeds an acceptance threshold.
+    - Evaluated for GRPO post-training of AutoVLA with WorldEngine, reducing mean simulation-step latency from 364 to 138 ms and rollout-generation cost by 42%, while improving PDMS on navtest-failure by 12.66% and remaining within 1% of standard sequential rendering.
+
+- [HARP: Hindsight Reflection Autonomously Improves Robot Policies](https://arxiv.org/abs/2612.13865)
+  - Catherine Glossop, Celine Tan, Surya Krishnapillai, Kyle Stachowicz, Sergey Levine
+  - Publish Date: 2026.12.08
+  - Task: Control
+  - Datasets: [Bench2Drive](https://github.com/Thinklab-SJTU/Bench2Drive)
+  - Summary：
+    - HARP is a general framework for autonomous improvement of language-conditioned robot policies through hindsight reflection using a vision-language model's prior knowledge and semantic reasoning.
+    - It converts reflected feedback into subtask-level corrections aligned with an overall task strategy, supervising updates to a high-level policy that guides a language-conditioned low-level policy.
+    - FLUTE, a VLM-based foresight critic, applies best-of-N selection at inference time; when instantiated for autonomous driving, HARP and FLUTE improve over the base
+
+- [EventPilot: Event Cameras for Dynamic Driving Reasoning and Planning](https://arxiv.org/abs/2612.13599)
+  - Dongyue Lu, Guian Fang, Ao Liang, Wei Chow, Lingdong Kong, Camille Simon Chane, Wei Tsang Ooi
+  - Publish Date: 2026.12.08
+  - Project Page: [EventPilot](https://eventpilot-drive.github.io/)
+  - Code: [EventPilot](https://github.com/DylanOrange/EventPilot)
+  - Task: Planning
+  - Datasets: [EventPilot](https://huggingface.co/datasets/dylanorange/EventPilot)
+  - Summary：
+    - EventPilot is a large-scale benchmark for dynamic driving reasoning and planning with event cameras grounded solely in physical and geometric truth, containing 1.76M question-answer pairs over 21 types across eight real and simulated driving datasets.
+    - EventPilot-VLM integrates events into a pretrained VLM through gated local event injection and compact global temporal tokens, enabling single-stage training without separate alignment.
+    - The model achieves state-of-the-art performance across conditions, with substantial gains on degraded frames, real adverse scenes, and barely visible targets, and lowers open-loop planning error without ego status.
+
+- [OverDrive: Fast and Fresh Serving of Vision-Language Driving Programs on Camera Streams](https://arxiv.org/abs/2612.13518)
+  - Jianxin Zhao, Mohammad Khoshkdahan, Jiawen Meng, Lei Wan, Jon Crowcroft, Alexey Vinel
+  - Publish Date: 2026.12.08
+  - Task: Planning
+  - Summary：
+    - OverDrive is a system for serving vision-language driving programs on continuous camera streams, using a common program description to identify per-frame work and search offline for faster implementations faithful to the original.
+    - Online, OverDrive produces schedules that keep the vehicle's trajectory fresh, addressing strict real-time latency requirements where batching and frame dropping are inadequate.
+    - It achieves single-frame speedups of 1.5-1.9x on four driving programs, 1.20x over expert optimization on another, and 1.41x faster than a standard autotuner, while raising the fraction of time the vehicle holds a fresh enough trajectory from at most 3% to 49-63%.
+
+- [BATPriors: Learning Behavior-Aware Trajectory Priors for End-to-End Autonomous Driving](https://arxiv.org/abs/2612.13257)
+  - Haojie Gui, Kai Yang, Yuansheng Lian, Anyou Wang, Ning Deng, Mengchi Cai, Junjie Zhang, Xiaolin Tang, Meng Li, Shen Li
+  - Publish Date: 2026.12.08
+  - Task: Planning
+  - Datasets: [NAVSIM](https://github.com/autonomousvision/navsim)
+  - Summary：
+    - BATPriors is an end-to-end planning framework that generates scene-conditioned trajectory priors for distinct driving behaviors, where each learnable behavior query represents a combination of lateral and longitudinal maneuvers and attends to hidden representations from multiple layers of a vision-language model.
+    - Building on behavior-conditioned trajectory priors, it generates multiple candidate trajectories per driving behavior and refines them using local BEV features sampled within vehicle-geometry-aware regions to capture spatial relationships with roads and traffic participants at future poses.
+    - BATPriors achieves a PDMS of 92.7 on NAVSIM v1 and an EPDMS of 89.3 on NAVSIM v2.
+
+- [Glance to Update, One Pass to Decide: Real-Time Vision-Language-Action Models for Autonomous Driving](https://arxiv.org/abs/2612.12009)
+  - Arash Akbari, Nirav Savaliya, Vikrant Nagpure, Haruya Ishikawa, Yuki Kizumi, Yanzhi Wang, Nakul Agarwal
+  - Publish Date: 2026.12.07
+  - Task: End-to-End
+  - Datasets: [AlpaSim](https://github.com/NVlabs/alpasim)
+  - Summary：
+    - GlanceDrive is an acceleration framework for driving Vision-Language-Action models built from three components: Glance, which uses a small encoder to summarize changes since the last Look as compact delta tokens read through gated attention alongside cached Look context; a Gaze Policy that dynamically selects Look, Glance, or Hold; and One-Pass Decide, which scores candidate decision phrases in a single forward pass and plans from the selected phrase's cached representation.
+    - The paper introduces a real-time AlpaSim protocol that advances the vehicle on its previous plan during measured inference delays, exposing consequences hidden by standard evaluation that pauses for predictions.
+    - Across PhysicalAI-AV and nuReasoning, open-loop speedups in average computation per timestep reach 9.3-10.1× for Alpamayo 1.5, 2.0-2.2× for FlashDrive, and 6.1-8.6× for Qwen-Drive-1.0, with comparable or lower minADE and improved nuReasoning planning scores; on closed-loop AlpaSim it maintains comparable driving quality at 4.5× lower simulation-step latency.
+
+- [Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds](https://arxiv.org/abs/2612.11222)
+  - Hyunwook Choi, Jungho Lee, Hyunsung Kim, Dahyun Chung, Geon Yeong Park, Seungryong Kim, Jin-Hwa Kim, Dongyoon Han, Sangdoo Yun
+  - Publish Date: 2026.12.07
+  - Task: Prediction
+  - Summary：
+    - Seoul Drive Model is a programmable driving world model that grounds both the streets and traffic of Seoul by coupling a city-scale traffic simulation with video generation.
+    - An LLM server agent turns each natural-language what-if request into an executable program and corrects it based on the simulated outcome, while client agents drive surrounding vehicles and react only to what they observe.
+    - A video generator conditioned on the simulated state and street-view images renders this world from any vehicle and moment, with Consensus Cache storing vehicle and scene appearance so independently generated views show one consistent world.
+
+- [ActionTTT: Geometry-Grounded Test-Time Training for Driving Action Models](https://arxiv.org/abs/2612.11112)
+  - YiZhan Qu, Ziming Liu, Di Yang, Qinghong Sun, Leichen Wang, Hao Sun, Guangyu Gao, Junliang Xing
+  - Publish Date: 2026.12.07
+  - Task: Planning
+  - Datasets: [NAVSIM](https://github.com/autonomousvision/navsim), [Bench2Drive](https://github.com/Thinklab-SJTU/Bench2Drive)
+  - Summary：
+    - ActionTTT is a geometry-driven test-time training framework that freezes the pretrained action model, retains its original decoder for a reference trajectory, and adds a lightweight TTT trajectory head on backbone features.
+    - Offline training supervises the post-update trajectory with ground-truth driving examples by backpropagating through a single network parameter update, teaching the head to translate geometric feedback into trajectory-scene-consistent corrections.
+    - For camera-only input, DepthTTT lifts 2D images to 3D metric obstacle points through a one-step depth-head update under odometry-scaled reprojection, while PointAhead forecasts 4D time-indexed obstacle points to align geometric feedback with future waypoints; ActionTTT reaches state-of-the-art performance on NAVSIM and Bench2Drive and reduces closed-loop collisions.
+
+- [An Intention and Interaction-Driven Fast-Slow Decision-Making System for Autonomous Driving Under Human Uncertainty](https://arxiv.org/abs/2612.09686)
+  - Hai Lin, Shiyu Fang, Jiarui Zhang, Zhoudong Yan, Yiming Cui, Peng Hang, Jian Sun
+  - Publish Date: 2026.12.06
+  - Code: [llmgame](https://github.com/RedwhiskeredBulbul/llmgame)
+  - Task: Planning
+  - Summary：
+    - Proposes an intent-conditioned fast-slow decision-making framework that integrates LLM reasoning with Bayesian games to unify intention understanding and interactive decision-making.
+    - Uses a slow system to map passenger preferences and surrounding-vehicle intentions to driving-style parameters and behavioral-type distributions, conditioning a fast system that optimizes lateral maneuvers and longitudinal acceleration under safety and motion constraints.
+    - Demonstrates improved task success and traffic efficiency while maintaining safety and ride comfort, with adaptation to changing passenger requests and surrounding-vehicle behavior, confirmed in field interactions in Tongji Smart Town.
+
+- [CoDriveD2T: A Decision-to-Trajectory Grounding Framework for LLM-Based Cooperative Autonomous Driving](https://arxiv.org/abs/2612.09397)
+  - Zhe Huang, Zhaoxin Fan, Yongcai Wang, Shuo Wang, Kejian Wu, Xuan Zhao, Lei Wang
+  - Publish Date: 2026.12.06
+  - Task: Planning
+  - Summary：
+    - CoDriveD2T is a decision-to-trajectory grounding framework for LLM-based cooperative autonomous driving that addresses the consensus-to-execution gap.
+    - It includes an LLM-based Consensus Decision Making module that incorporates vehicle dynamics knowledge to reduce unsafe consensus.
+    - It also uses Ordered Boundary Alignment and Semantics-guided Trajectory Refinement to align high-level decisions with kinematic stages and guide executable trajectory refinement.
+
+- [Fail to See or Fail to Reason? Probing VLMs on Driving VQA with Tool-Derived Scene Text](https://arxiv.org/abs/2612.08390)
+  - Jie Zhu, Xingpeng Sun, Yibo Yang, Xin Li, Wenbin He, Xiaoming Liu, Liu Ren
+  - Publish Date: 2026.12.04
+  - Task: VQA
+  - Summary：
+    - Introduces DriveTLM, a training-free probe that replaces images with structured scene text produced by off-the-shelf tools and a deterministic textualizer to investigate whether VLMs are limited by perception or reasoning in driving VQA.
+    - Shows that scene text can replace visual input, outperforming direct image input and matched prompting baselines on DriveBench and improving video answering on LingoQA.
+    - Finds that ground-truth scene facts improve performance across tasks (largest gains in Perception), while stronger answering models primarily benefit Planning, and combining scene text with images further improves performance.
+
+- [Reason Slowly, Drive Fast: Distilling Explicit Reasoning into Latent Tokens for End-to-End Driving](https://arxiv.org/abs/2612.07060)
+  - Yifeng Xiong, Chenxi Lin, Feng Qiao, Wei Liu, Yikai Wang, Xiaohui Xie, Xianming Liu, Hang Zhang
+  - Publish Date: 2026.12.04
+  - Task: End-to-End
+  - Summary：
+    - RIDE is a framework that internalizes explicit reasoning into latent decision tokens, avoiding reasoning traces at inference while preserving reasoning benefits for planning.
+    - It uses slow and fast structurally identical VLM paths; the slow path compresses driving context and verified reasoning into latent tokens, and the fast path is self-distilled from it to match those tokens using only driving inputs.
+    - At inference, the fast path requires only one serial VLM backbone pass, and on WOD-E2E the 2B model achieves a test Rater Feedback Score of 8.0163 with substantially lower latency.
+
+- [Clutch: Reasoning by Consequence with Selective Chain-of-Thought for Driving VLAs](https://arxiv.org/abs/2612.06901)
+  - Jacob Yeung, Wenyuan Zhang, Nadine Chang, Michael J. Tarr, Deva Ramanan, Jose M. Alvarez, Pichao Wang, Ke Chen
+  - Publish Date: 2026.12.04
+  - Project Page: [Project Website](https://jacobyeung.org/clutch/)
+  - Task: Planning
+  - Summary：
+    - Clutch studies when chain-of-thought reasoning helps or harms driving VLAs, finding CoT improves performance when the car must act but degrades lane-keeping performance.
+    - It trains a router that selects between trajectories generated with and without CoT so the car does not act on an incorrect CoT.
+    - Counterfactual supervision removes the decoder's shortcut of relying on sensor input, and Clutch outperforms always and never using CoT across every evaluated VLA.
+
+- [DriveZip: Geometry- and Semantics-Guided Visual Token Compression for Driving Vision-Language-Action Models](https://arxiv.org/abs/2612.06007)
+  - Lin Sha, Qinghai Miao, Min Huang, Wei Ji, Chaoyang Zhao, Haiyun Guo, Jinqiao Wang
+  - Publish Date: 2026.12.03
+  - Task: Planning
+  - Datasets: [nuScenes](https://www.nuscenes.org/), [NAVSIM](https://github.com/autonomousvision/navsim)
+  - Summary：
+    - DriveZip is a geometry- and semantics-guided visual token compression framework that operates within the vision transformer to reduce computation in subsequent visual blocks and the language model.
+    - It combines predicted actor and road support with visual diversity for representative token selection, and uses image-plane proximity plus predicted relative depth for patch grouping with aggregation weights learned under the trajectory planning objective.
+    - At 10% post-compression token retention, DriveZip achieves the lowest average collision rates among evaluated compression methods on nuScenes planners, reaches 87.55 PDMS on NAVSIM, and delivers end-to-end speedups of 1.32--1.64x across four inference configurations.
+
+- [DriveSink: Visual Token Compression with Attention-Sink Compensation for Driving MLLMs](https://arxiv.org/abs/2612.05634)
+  - Qianlong Yang, Xiaozhen Qiao, Ziheng Jiao, Yanlun Peng, Qian Zhou, Hongyuan Zhang, Xianda Guo
+  - Publish Date: 2026.12.03
+  - Code: [DriveSink](https://github.com/msls38/DriveSink)
+  - Task: Reasoning
+  - Summary：
+    - DriveSink is a visual token compression framework for autonomous-driving MLLMs that separates token selection from information compensation.
+    - It derives a unified relevance score from token utility and view-wise scene importance, retains diverse task-relevant visual evidence, and summarizes remaining information into the BOS attention sink.
+    - Experiments on four driving benchmarks show robust performance with only 10%--25% of visual tokens and up to a 3.19× prefill speedup with negligible additional overhead.
+
+- [UniCORN: Unified Vision-Centric 4D Occupancy Forecasting and ReasoNing for Autonomous Driving](https://arxiv.org/abs/2612.05416)
+  - Yuxiang Yang, Jiaru Zhong, Huaiyuan Xu, Junliang Chen, Yi Wang, Lap-Pui Chau
+  - Publish Date: 2026.12.03
+  - Project Page: [UniCORN](https://metarobo.github.io/UniCORN/)
+  - Task: Reasoning
+  - Datasets: [nuScenes](https://www.nuscenes.org/)
+  - Summary：
+    - UniCORN is a vision-centric framework that unifies 4D occupancy forecasting and reasoning within a consolidated Vision-Language Model by aligning 4D geometric representations and textual semantics in a shared latent space.
+    - It introduces DriveReason-4D, a large-scale temporally grounded 4D VQA benchmark with over 102K future-oriented QA pairs and human-verified Chain-of-Thought rationales.
+    - Experiments on nuScenes, OpenOccupancy, and DriveReason-4D show competitive or better performance in both 4D occupancy forecasting and future-oriented scene reasoning.
+
+- [OccReason-KITTI: A Benchmark for 3D Occlusion Reasoning](https://arxiv.org/abs/2612.05038)
+  - Zhenyu Li
+  - Publish Date: 2026.12.03
+  - Task: Reasoning
+  - Datasets: [KITTI](https://www.cvlibs.net/datasets/kitti/)
+  - Summary：
+    - OccReason-KITTI audits 36,134 SemanticKITTI queries and builds OccReason-KITTI-Clean with 25,765 QA pairs using single-scan visible anchors, chance-level text gates, and coordinate-matched occluded-hazard tests.
+    - It proposes Dual-Head QG-3DGC, combining query-guided 3D frustum completion, differentiable Beer-Lambert attenuation, metric context-halo RoI pooling, stop-gradient \((U_{\text{env}}, U_{\text{model}})\) heads, and a 36-token Qwen2.5-VL-7B LoRA bridge.
+    - QG-3DGC dominates occluded hazard risk on Val and blind tests, while 3D-RoI LoRA surpasses RGB-Only LoRA on unseen routes.
+
+- [Coarse-to-Refine: Trajectory Self-Refinement in Single Autoregressive Pass for Driving VLA](https://arxiv.org/abs/2612.04922)
+  - Canyu Chen, Yuguang Yang, Jianing Pang, Zhewen Tan, Cheng Chi, Chunyang Liu, Kehua Sheng, Linlin Yang, Xiaoyan Luo, Bo Zhang, Yan Wang, Baochang Zhang
+  - Publish Date: 2026.12.03
+  - Project Page: [C2R](https://mashiroln.github.io/coarse2refine/)
+  - Code: [C2R](https://mashiroln.github.io/coarse2refine/)
+  - Task: Planning
+  - Datasets: [NAVSIM](https://github.com/autonomousvision/navsim)
+  - Summary：
+    - C2R is a trajectory self-refinement framework for driving VLA that predicts a coarse trajectory, performs explicit reasoning over it, and generates a refined trajectory autoregessively in a single pass.
+    - The refinement formulation improves imitation learning while enabling reinforcement learning to leverage reasoning content for further optimization.
+    - C2R achieves state-of-the-art VLA performance across standard and challenging benchmarks, with 92.1 PDMS on NAVSIM v1, 90.4 EPDMS† on NAVSIM v2, and 49.6 EPDMS on NavHard.
+
+- [Look or Wait: Dispersion-Gated Sensor Acquisition for Driving Vision-Language-Action Models](https://arxiv.org/abs/2612.04672)
+  - Cigdem Kokenoz, Alkim Domeke, Christopher Salas, Long Cheng, Mert D. Pesé, Bing Li
+  - Publish Date: 2026.12.02
+  - Task: Planning
+  - Datasets: [NAVSIM](https://github.com/autonomousvision/navsim)
+  - Summary：
+    - Proposes using a driving VLA model's own pre-action sampling dispersion as a signal for sensor insufficiency, deciding when to look, when to wait, and which sensor to acquire.
+    - Shows that split-half dispersion predicts committed-plan error and camera benefit, with a calibrated threshold enabling camera use on 30% of frames while capturing 43% of the benefit and deferral closing 43% of the oracle risk-coverage gap.
+    - Replicates the loop with LiDAR on a truncated-diffusion NAVSIM planner, where dispersion outperforms mode-based uncertainty, and confirms through audits that the signal is information rather than an order-statistics artifact.
+
+- [ConVeRT: Verifying Offline VLM Constraints for Weather-Aware Driving Policy Fine-Tuning](https://arxiv.org/abs/2612.04460)
+  - Hao Cheng, Zhouqiao Zhao, Zijin Wang, Xishun Liao
+  - Publish Date: 2026.12.02
+  - Task: Planning
+  - Datasets: [nuScenes](https://www.nuscenes.org/), [CARLA](https://carla.org/)
+  - Summary：
+    - Proposes an offline framework where a frozen VLM proposes scene-dependent driving constraints from nuScenes frames, and a rule-based verifier rejects proposals that violate safety floors or weather-related limits.
+    - Fine-tunes the pretrained CaRL planner with PPO-Lagrangian in CARLA and compares VLM-generated constraints against a hand-written weather table.
+    - Reports that constrained groups reduce collisions relative to CaRL but cost progress; VLM-constrained planners show fewer collisions at the lower multiplier cap, though this advantage is not attributed to the VLM’s judgment.
+
+- [SafeRoute-MoE: Safety-Criticality-Aware Deterministic Routing for Real-Time Driving Vision-Language-Action Models](https://arxiv.org/abs/2612.03080)
+  - Zikun Guo, Chongchong Song, Minglan Chen, Jinyou Zhai, Rongjin Zou
+  - Publish Date: 2026.12.02
+  - Task: End-to-End
+  - Summary：
+    - Introduces a dual-channel deterministic routing head for real-time driving VLAs that decouples a multi-query spatial-attention criticality gate from semantic skill routing and deterministically overrides the skill router to activate an isolated safety expert.
+    - Evaluated over nine real-time settings across Qwen-Drive, AutoVLA, and Impromptu-VLA, ranking first in Col@2%FB on seven settings and lowering collision rates by up to 8.82 percentage points.
+    - Adds 1.44 to 1.51 ms latency on routine frames and 0.66 ms on emergency overrides while preserving normal-driving trajectory accuracy and generalizing under physical occlusion and fog.
+
+- [Loop2Scenic: A Self-Refining Agentic Framework with Closed-Loop Visual Feedback for Multimodal Safety-Critical Driving Scenario Generation](https://arxiv.org/abs/2612.02878)
+  - Yuan Gao, Chen Li, Lim Yung Loon, Finn Rasmus Schäfer, Felix Jahncke, Mattia Piccinini, Qunying Song, Sebastian Schmidt, Johannes Betz
+  - Publish Date: 2026.12.01
+  - Project Page: [Loop2Scenic](https://tum-avs.github.io/Loop2Scenic/)
+  - Task: Reasoning
+  - Datasets: [CARLA](https://carla.org/)
+  - Summary：
+    - Loop2Scenic is a self-refining agentic framework for multimodal safety-critical driving scenario generation that combines text, image, and video inputs with retrieval-augmented generation and closed-loop visual feedback.
+    - It retrieves a Scenic program as a seed, executes it in CARLA, and uses a vision-language model critic to evaluate rendered views and actor trajectories for acceptance, targeted repair, or regeneration.
+    - It introduces a 250-query multimodal benchmark and reports 100% compilation success rate and 80.2% framework accuracy after five rounds, with lower SafeBench scores than four baselines.
+
+- [You Better Be Sure: Evaluating Corrective Input Text on Driving-Based VLA Models](https://arxiv.org/abs/2612.02825)
+  - Christopher Salas, Alkim Domeke, Arpan Bansal, Cigdem Kokenoz, Bing Li, Mert D. Pesé, Long Cheng
+  - Publish Date: 2026.12.01
+  - Task: End-to-End
+  - Summary：
+    - Evaluates whether driving Vision-Language-Action models discard superseded navigation commands or exhibit residual trajectory shifts toward withdrawn maneuvers.
+    - Uses fixed-observation open-loop protocols to evaluate Alpamayo1.5, Alpamayo2, AutoVLA, and LMDrive on 200 turn-approaching scenes across 23 navigation-text conditions covering directional repairs, timing and distance corrections, and wording controls.
+    - Finds that explicit corrections fail to eliminate motion toward withdrawn turns, corrective wording can erase the benefit of language guidance, and low perturbation sensitivity can mask weak instruction following.
+
+- [Learning from Failures via Privileged Self-Distillation in VLAs for Autonomous Driving](https://arxiv.org/abs/2612.02720)
+  - Milan Ganai, Brett Barkley, Katie Luo, Dragomir Anguelov, Mingxing Tan, Payam Nikdel, Kaylee Burns
+  - Publish Date: 2026.12.01
+  - Task: Planning
+  - Datasets: [NAVSIM](https://github.com/autonomousvision/navsim)
+  - Summary：
+    - CritiqueWheel is a critique-privileged self-distillation framework that uses textual critiques of a VLA model's failure trajectories as privileged supervision for trajectory-producing autonomous driving VLAs.
+    - After pretraining a driving VLA, the method mines poor trajectory predictions and uses a VLM critic with ground-truth trajectories to diagnose errors, then distills a privileged teacher into a student that receives only deployment-time inputs.
+    - A privileged information bottleneck regularizes the teacher toward the original unprivileged VLA, and experiments show improvements on WOD-E2E and NAVSIM while highlighting a trade-off between exploiting corrective feedback and preserving distillability.
+
+- [Trailblazer: Speculative Trajectory Decoding for Faster Autoregressive Driving VLAs](https://arxiv.org/abs/2612.01806)
+  - Haibo Hu, Lianming Huang, Qiao Li, Chun Jason Xue
+  - Publish Date: 2026.12.01
+  - Task: Planning
+  - Datasets: [nuScenes](https://www.nuscenes.org/)
+  - Summary：
+    - Trailblazer is a speculative decoding framework for faster autoregressive driving VLAs, using a lightweight draft to propose a candidate trajectory for a frozen target model to verify and complete.
+    - It uses a compact draft head that reuses multimodal prefill features and ego-motion inputs, combining a kinematic prior with learned coordinate residuals, supervised by trajectories from the frozen target's per-step Top-1 token selection.
+    - Experiments on nuScenes achieve 2.17x and 2.89x decoding speedups, with 1.65x and 2.73x end-to-end speedups and small changes in waypoint L2 error and collision rate.
+
+- [Used Is Not READ: Testing LiDAR and Radar Grounding in Driving VLMs](https://arxiv.org/abs/2612.01612)
+  - Finn Rasmus Schäfer, Kaan Becker, Yuan Gao, Dingrui Wang, Mattia Piccinini, Stephan Günnemann, Sebastian Schmidt, Johannes Betz
+  - Publish Date: 2026.12.01
+  - Task: Perception
+  - Summary：
+    - Introduces READ (Replace, Erase, Anchor, Degrade), a framework that replaces, removes, and degrades inputs to test whether driving VLMs accurately report LiDAR and radar distance and motion measurements against reference readers.
+    - Introduces Unboxed, a benchmark asking whether LiDAR-observed road regions contain obstacles missing from supplied detections, using the same top-down grid of laser-beam returns as learned vectors, an image, or text.
+    - Finds that VLMs use but only partly read sensor grids, camera degradation and fogging reduce accuracy, replacing the grid lowers accuracy without full answer following, and learned object vectors report motion direction more reliably than velocity.
+
+- [CoMeT-VLA: Towards Compact Driving Decisions through Trajectory Feedback](https://arxiv.org/abs/2612.01352)
+  - Haonan Zhang, Yipeng Zhu, Yuedong Fang, Chengyang Li, Xiaolong Wang
+  - Publish Date: 2026.12.01
+  - Task: Planning
+  - Datasets: [AlpaSim](https://github.com/NVlabs/alpasim)
+  - Summary：
+    - CoMeT-VLA is an offline trajectory-feedback post-training framework that optimizes the upstream language policy while keeping the trajectory decoder frozen.
+    - It evaluates multiple language candidates using trajectory-based rewards that jointly capture motion quality and maneuver–motion consistency, then optimizes the language policy with GRPO without explicitly penalizing response length.
+    - On PAI, CoMeT-VLA reduces MeanADE by 9.9% compared to the Alpamayo base model; on AlpaSim, it improves the scene score from 0.456 to 0.485 and the pass rate from 50.1% to 59.2%, while trajectory feedback leads to Meta-only decisions and a 4.56× inference speedup over its w/o RL counterpart.
+
+- [DriveEL: Learning to Drive from Experience](https://arxiv.org/abs/2612.01252)
+  - Yuehao Song, Yueting Zhu, Kaicheng Zhang, Shaoyu Chen, Hao Gao, Hui Sun, Qian Zhang, Xinggang Wang
+  - Publish Date: 2026.12.01
+  - Task: Planning
+  - Datasets: [NAVSIM](https://github.com/autonomousvision/navsim)
+  - Summary：
+    - DriveEL is the first experience learning framework for autonomous driving, extracting reusable driving principles from on-policy trajectories through an LLM-based experience extraction pipeline.
+    - It uses a two-stage training strategy with experience-guided SFT and on-policy context distillation for experience internalization, iteratively alternating to progressively improve the policy.
+    - Experiments on Senna-2, NAVSIM v2, and HUGSIM demonstrate superior planning performance across diverse evaluation settings.
+
+- [DriveStreamBench: Evaluating User-Conditioned Watch-and-Notify in Streaming Driving Video](https://arxiv.org/abs/2611.40972)
+  - Yi Wang, Xin Zhao, Tian Meng, Rui Dai, Chi Zhang, Cui Tang, Bingzheng Liu, Fucheng Wang, Haopeng Zhang, Ruidong Ding, Yang Li, Kaikui Liu, Xiangxiang Chu
+  - Publish Date: 2026.11.30
+  - Code: [DriveStreamBench](https://github.com/AMAP-ML/DriveStreamBench)
+  - Task: VQA
+  - Summary：
+    - DriveStreamBench is a driving and streaming video benchmark for evaluating whether vision-language models can continuously monitor a causal driving video stream and issue a calibrated alert when a user-specified condition is met.
+    - It organizes the capability spectrum into four cognitive levels built from a shared pool of driving events, supporting level-wise capability profiling and gated evaluation.
+    - The benchmark evaluates various vision-language models and DriveStream-SFT under a unified streaming protocol, finding that all evaluated models fall short of the required capability.
+
+- [GWMDriveVLA: A Comprehensive Benchmark for Driving Vision-Language-Action Models](https://arxiv.org/abs/2611.40897)
+  - Pinhan Fu, Xianda Guo, Qian Zhou, Ruijie Luo, Jian Liang, Yanlun Peng, Mang Ye
+  - Publish Date: 2026.11.30
+  - Code: [GWMDriveVLA](https://github.com/GWM-Drive-Research/GWMDriveVLA)
+  - Task: Planning
+  - Datasets: [nuScenes](https://www.nuscenes.org/), [NAVSIM](https://github.com/autonomousvision/navsim), [Bench2Drive](https://github.com/Thinklab-SJTU/Bench2Drive)
+  - Summary：
+    - GWMDriveVLA is a unified codebase and benchmark for driving Vision-Language-Action models that natively runs ten VLA families plus a world-action reference on NAVSIM, nuScenes, and Bench2Drive, reproducing reported results and evaluating all methods under a common image-corruption layer and protocol.
+    - The analysis shows that ground-truth selection of the best sampled trajectory inflates PDMS by 0.90-1.34 points, clean accuracy does not predict robustness, and RL improves clean scores but has method-dependent robustness effects.
+    - The paper introduces DriveBase+, a robust baseline that adapts an 8B VLM with corruption augmentation before standard GRPO, ranking first on NAVSIM navtest on clean inputs (91.27 PDMS) and under every primary corruption (90.78 mean PDMS).
+
+- [DynaDrive-Bench: Evaluating LLM Driving Agents on User Experience in a Dynamic City](https://arxiv.org/abs/2611.39889)
+  - Jingjie Hu, Lei Li, Jiayi Su, Runmin Cong, Cong Zhang, Wencheng Han
+  - Publish Date: 2026.11.29
+  - Task: Planning
+  - Summary：
+    - DynaDrive-Bench evaluates LLM driving agents on LivingCity, a data-calibrated, minute-level simulator over real urban road networks with evolving traffic, crashes, parking and charger queues, energy, and user requests.
+    - The benchmark scores each stressed bilingual day directly from execution against a same-day full-information reference, showing that static plans break down in execution and high completion can mask poor user experience.
+    - The authors propose SimAct, a simulate-before-acting baseline that consistently improves performance.
+
+- [InterScenes: A Multimodal Interaction-Evolution Dataset for VLA Evaluation and Safety Validation in Automated Driving](https://arxiv.org/abs/2611.38619)
+  - Mengjie Tian, Xinrui Zhang, Peizhi Zhang, Guirong Zhuo, Zhuoren Li, Qixiang Zhang, Junpeng Huang, Haojie Feng, Lu Xiong
+  - Publish Date: 2026.11.28
+  - Project Page: [InterScenes](https://autonomous-dataset.github.io/InterScenes-project-page/)
+  - Task: Planning
+  - Summary：
+    - InterScenes is a real-world multimodal interaction-evolution dataset for VLA evaluation and safety validation, representing traffic interactions as temporal processes with synchronized multi-view images, LiDAR point clouds, ego and surrounding-agent trajectories, and physically grounded interaction-evolution descriptions.
+    - The dataset contains 1,190 interaction episodes spanning diverse road environments, traffic participants, and interaction types, including interactive takeovers, with 24.2% of episodes exhibiting a minimum time-to-conflict-point difference below 3 s.
+    - A trajectory-enhanced vision-language model annotation pipeline generates the interaction-evolution descriptions, and cross-dataset evaluation shows that InterScenes challenges VLA-based trajectory planning while supporting simulation scenario generation and proving-ground deployment for ADS safety validation.
+
+- [Patronus: A Hybrid-Modular Neuro-Symbolic Architecture for Agentic Driving in Long-Tail Scenarios](https://arxiv.org/abs/2611.38400)
+  - Meghna Pal
+  - Publish Date: 2026.11.28
+  - Task: Planning
+  - Datasets: [CARLA](https://carla.org/), [Bench2Drive](https://github.com/Thinklab-SJTU/Bench2Drive)
+  - Summary：
+    - Patronus is a hybrid neuro-symbolic architecture with an online IRONMAN system and an offline Dr. STRANGE component for long-tail autonomous driving.
+    - Online, IRONMAN combines deterministic planner and safety layer TONY with asynchronous VLA JARVIS, which selects only TONY-verified trajectories and uses an attentiveness monitor and escalation controller.
+    - It runs closed-loop in CARLA with a 10B-parameter VLA on a single consumer GPU, and the audit motivates fixes and a Bench2Drive evaluation protocol.
+
+- [Pisco Sour: Blending Distillation and Demonstrations for End-to-End Driving](https://arxiv.org/abs/2611.37909)
+  - Daniel Dauner, Maximilian Igl, Peter Karkus, Kashyap Chitta, Lan Feng, Yuxiao Chen, Alexander Naumann, Jef Packer, Andreas Geiger, Boris Ivanovic, Marco Pavone
+  - Publish Date: 2026.11.27
+  - Task: End-to-End
+  - Datasets: [AlpaSim](https://github.com/NVlabs/alpasim)
+  - Summary：
+    - Pisco Sour is a post-training recipe for end-to-end driving models that mixes on-policy distillation of a student policy from a privileged RL teacher (Pisco) with human demonstrations (Sour).
+    - The teacher is trained with RL in lightweight simulations of bounding boxes and maps, while the sensor-simulator distillation uses about 700× fewer environment interactions than training the teacher; regularizing with human demonstrations reduces undesired behaviors inherited from the teacher's limited observation space and reward function.
+    - In AlpaSim, Pisco Sour raises the distance driven per infraction from 1.7 to 3.1 km for a 68M-parameter TransFuser and from 0.9 to 5.6 km for the 10B-parameter vision-language-action model FlashDrive.
+
+- [GLANCE-LT: Human Planning-Aware Modelling for Long-Term Pedestrian Crossing Prediction](https://arxiv.org/abs/2611.37512)
+  - Leonardo Vinkestijn, Shaodi You
+  - Publish Date: 2026.11.27
+  - Code: [GLANCE-LT](https://github.com/Leonardovink/GLANCE-LT-Human-Planning-Aware-Modelling-for-Long-Term-Pedestrian-Crossing-Prediction)
+  - Task: Prediction
+  - Summary：
+    - GLANCE-LT is a prompt-based framework for long-term pedestrian crossing prediction (2+ seconds), addressing challenges beyond short-term anticipation by inferring pedestrians' underlying intentions and future plans.
+    - It integrates vision-language models with geometric reasoning in a plug-and-play framework to reason over behavioral and contextual cues.
+    - Extensive experiments across multiple benchmark datasets show state-of-the-art performance with large gains in long-term pedestrian crossing prediction.
+
+- [ARGUS: Agentic Reasoning over Grounded, Unified Semantics for Autonomous Vehicle Networks](https://arxiv.org/abs/2611.36793)
+  - Shavbo Salehi, Pedro Enrique Iturria-Rivera, Medhat Elsayed, Yigit Ozcan, Majid Bavand, Melike Erol-Kantarci
+  - Publish Date: 2026.11.27
+  - Task: Reasoning
+  - Summary：
+    - ARGUS is an agentic semantic communication framework for autonomous vehicle networks that integrates large language-based models with neuro-symbolic causal reasoning and adaptive semantic communication into a unified multi-agent architecture.
+    - Each vehicle uses a vision-language model to transform multimodal sensory observations into compact semantic representations, while an edge-based LLM agent performs semantic reasoning across vehicles and orchestrates cooperative decision-making.
+    - ARGUS reduces average uplink bandwidth by 86%, raises the hazard-detection rate from 0.69 to 0.88, and achieves 6x higher detection throughput and the lowest end-to-end latency.
+
+- [EmbedAnythingAV: Towards Omnimodal Embeddings for Autonomous Driving](https://arxiv.org/abs/2611.35159)
+  - Philip Jacobson, Xin Ye, Jiaming Liu, Sungheon Park, Xinyue Wang, Zhen Li, Yimeng Zhang, Burhan Yaman
+  - Publish Date: 2026.11.25
+  - Project Page: [EmbedAnythingAV](https://jacobson15p.github.io/embedanythingav/)
+  - Task: Perception
+  - Summary：
+    - EmbedAnythingAV extends a general-purpose embedding model to autonomous driving sensor modalities, including LiDAR, radar, and ego trajectories.
+    - The framework builds on Qwen3-VL-Embedding with dedicated LiDAR and radar processing streams and a template-based trajectory representation, and investigates supervised and video-mediated contrastive training strategies.
+    - It constructs retrieval benchmarks from nuReasoning and CASCADE and demonstrates semantic retrieval of novel sensor modalities and improvement over a video-only baseline via late fusion.
+
+- [HESTIA: Temporally Consistent 3D Annotation of Dense Urban Traffic with Vision Language Verification](https://arxiv.org/abs/2611.35146)
+  - Zamiul Rashid, Mollah Md Saif, Hironmoy Roy Rudra, Debjoty Bhowmik, Md. Rafid Khan, Shahriar Hossain, Md Khalilur Rhaman, Md. Golam Rabiul Alam
+  - Publish Date: 2026.11.25
+  - Task: Detection
+  - Datasets: [nuScenes](https://www.nuscenes.org/)
+  - Summary：
+    - HESTIA is an annotation pipeline that uses camera-image object decisions, LiDAR placement, merged 2D detectors, SAM tracking, and a blind VLM verifier to produce temporally consistent 3D boxes.
+    - The pipeline includes a lift, box refiner, temporal fusion, and yaw model trained on Waymo Open labels, and adds South Asian vehicle classes with a fine-tuned YOLO11x detector.
+    - HESTIA pseudo labels reach 0.337 eight-class mAP on the nuScenes train split, improve tracking AMOTA from 0.340 to 0.365 on nuScenes val, and are released with DHAKA200 containing 200 Dhaka scenes in nuScenes format.
+
+- [A Failure-Driven Data Flywheel for Post-Training Vision-Language-Action Models](https://arxiv.org/abs/2611.34698)
+  - Yuhao Luo, Zihao Sheng, Zilin Huang, Zhengyang Wan, Boyue Wang, Ruolin Yang, Shuai Wang, Sikai Chen
+  - Publish Date: 2026.11.25
+  - Task: Planning
+  - Summary：
+    - Proposes a failure-driven data flywheel for post-training vision-language-action models that constructs target scenarios absent from available data by inserting task-relevant entities into reconstructed real-world scenes and evaluates the model against each behavioral requirement.
+    - Uses failure rates to form a failure map across task conditions and difficulty levels, re-evaluated after each round to assign larger data generation quotas to conditions where the model still fails.
+    - Instantiates the framework in autonomous driving for occluded-pedestrian emergence and stop-sign yielding, evaluating two VLA models and one non-VLA planner in simulation and on a real vehicle, with improved collision-free and stop-before-line rates.
+
+- [FeaXDrive2: Body-Scene Spatial Grounding for Feasibility-Aware Generative Driving](https://arxiv.org/abs/2611.34658)
+  - Bo Leng, Baoyun Wang, Wenxin Wen, Ming Liu, Weiqi Zhang, Ran Yu, Chongfeng Wei, Zhuoren Li, Lu Xiong
+  - Publish Date: 2026.11.25
+  - Task: Planning
+  - Datasets: [NAVSIM](https://github.com/autonomousvision/navsim)
+  - Summary：
+    - FeaXDrive2 is an end-to-end generative planning framework that improves vehicle-embodied spatial feasibility through body-scene spatial grounding using actual vehicle-body corners and dynamically updated visual sampling locations.
+    - The method combines Rollout-Consistent Safety Fine-Tuning (RC-F) with planning-supervised VLM-Action Alignment to preserve reference behavior while supervising high-risk trajectories.
+    - On NAVSIM, FeaXDrive2 reduces at-fault collisions by 36.5% and improves PDMS from 87.0 to 88.8; under NAVSIM v2, EPDMS increases from 86.5 to 88.3.
+
+- [Commit2Drive: Perception-Grounded Language Decisions as Commitments for Trajectory Planning in Vision-Language-Action Driving Models](https://arxiv.org/abs/2611.34614)
+  - Zikai Zhang, Hubert P. H. Shum, Toby P. Breckon
+  - Publish Date: 2026.11.25
+  - Task: Planning
+  - Datasets: [Bench2Drive](https://github.com/Thinklab-SJTU/Bench2Drive)
+  - Summary：
+    - Commit2Drive imposes language decisions as consistency constraints on trajectory planning, using a maneuver class with a continuous parameter grounded in perception facts.
+    - It uses a Maneuver Bank, consistency losses, counterfactual execution training, and an automatic pipeline with rule-based functions and a Vision-Language Model to generate and refine language annotations.
+    - With a 0.5B language model, it supports online closed-loop inference on a single consumer graphics card and achieves a 78.50 Driving Score and 55.91% Success Rate on Bench2Drive.
+
+- [Off the Driven Path: Transferable Road Understanding in Driving VLAs](https://arxiv.org/abs/2611.33878)
+  - Lena Wild, Christian Helten, Katie Z Luo, Jakob Thumm, Rafael Valencia, Patric Jensfelt, Marco Pavone
+  - Publish Date: 2026.11.25
+  - Task: VQA
+  - Datasets: [NAVSIM](https://github.com/autonomousvision/navsim)
+  - Summary：
+    - Introduces Road-KSU, a framework that converts HD maps and actor annotations into a road-centric scene graph to derive road-focused question answering and reasoning targets plus map-based trajectory compliance metrics.
+    - Uses geographically disjoint splits to evaluate output modality and place familiarity, finding that NAVSIM test samples are often near training samples and that planner scores on turns rise with training drives through test locations.
+    - Shows that geographic diversity is key to transferable road knowledge: more drives through the same places improve unseen-road driving but not road question answering, while spreading data over more places improves road question answering with little driving performance change.
+
+- [Greedy Decoding Hides Good Plans: Sample-and-Verify Planning for Vision-Language Driving Models](https://arxiv.org/abs/2611.33621)
+  - Zhipeng Bao, Wenjie Zhao, Yiping Li, Haohua Que, Qianwen Li
+  - Publish Date: 2026.11.25
+  - Code: [sample-and-verify](https://github.com/hzxbzp/sample-and-verify)
+  - Task: Planning
+  - Datasets: [NAVSIM](https://github.com/autonomousvision/navsim)
+  - Summary：
+    - The paper shows that greedy decoding in vision-language driving planners can overlook better trajectories within the model's output distribution, with experiments on WOD-E2E and NAVSIM revealing a consistent gap between greedily decoded trajectories and the best sampled candidates.
+    - It proposes Sample-and-Verify (SaV), which keeps the VLM planner frozen, samples multiple candidate trajectories, and uses a lightweight verifier trained from ground-truth futures to select the final trajectory based on kinematics, candidate-set agreement and likelihood, and ego-motion features.
+    - On WOD-E2E, SaV reduces ADE and FDE by approximately 15% across three VLM planners, and on NAVSIM it reduces ADE@4s by 10-24%, showing that trajectory selection can improve displacement accuracy without additional planner training.
+
+- [Benchmarking Evidence Sufficiency in Vision-Language Models for Autonomous Driving](https://arxiv.org/abs/2611.32964)
+  - Nhat Ha Nguyen, Sudipta Chowdhury, Lokesh Das
+  - Publish Date: 2026.11.24
+  - Task: Reasoning
+  - Summary：
+    - Introduces DriveAnswer, a benchmark of 20,151 questions across seven reasoning families that evaluates whether vision-language models can determine when visual evidence is sufficient to support an answer.
+    - Uses matched strong- and weak-evidence configurations that preserve scene facts and semantic answers while changing whether observations support answering, making abstention appropriate under weak evidence.
+    - Shows that semantic correctness, evidence sufficiency, and grounding are distinct capabilities, with the strongest zero-shot baseline reaching 67.31% strong-evidence accuracy but only 21.55% on the joint answer-abstain and complete-grounding metric.
+
+- [GeoVLDrive: Geometry-Grounded Vision-Language Reasoning for Autonomous Driving](https://arxiv.org/abs/2611.32510)
+  - JiaHui Huang, Songyan Zhang, Hanbing Li, Hanchao Leng, Kuiyuan Yang, Guang Chen, Hangjun Ye, Chen Lv
+  - Publish Date: 2026.11.24
+  - Task: Planning
+  - Datasets: [NAVSIM](https://github.com/autonomousvision/navsim)
+  - Summary：
+    - GeoVLDrive is a geometry-grounded Vision-Language-Action framework for 3D spatiotemporal reasoning and planning, augmenting the vision-language backbone with multi-layer features from a 3D foundation model through gated cross-attention.
+    - It uses a structured latent chain of thought to organize future scene geometry, key-agent motion, and meta-actions into ordered, separately supervised latent states, with an action expert generating and ranking trajectory proposals.
+    - It introduces NAVSIM 3DQA and achieves 91.8 PDMS on NAVSIM v1, 90.9 EPDMS on NAVSIM v2, and 89.2% overall on NAVSIM 3DQA.
+
+- [NativeDrive: Native Multimodal Foundations for Autonomous Driving](https://arxiv.org/abs/2611.32216)
+  - Zehua Fan, Qi Jiang, Wei Li, Kai Tang, Yue Jiang, Yujian Li, Bailin Li, Feng Gao, Yan Wang, Kun Zhan
+  - Publish Date: 2026.11.24
+  - Task: Planning
+  - Datasets: [NAVSIM](https://github.com/autonomousvision/navsim)
+  - Summary：
+    - NativeDrive is a native encoder-free multimodal driving framework that adapts a unified understanding-and-generation backbone for policy learning, introducing a dense supervision task tailored to driving.
+    - The Native Action Interface reuses the understanding expert's token-prediction interface for the discrete policy and adapts the generation expert for the continuous policy, while Driving Semantic Editing reuses the generation expert's editing capability for dense scene-structure supervision during training, with inference running only the selected planning policy.
+    - NativeDrive achieves competitive planning performance among unified understanding-and-generation models on NAVSIM v1 and v2, with ablations validating its components' effectiveness.
+
+- [XMind: Thinking Twice via Cross-Memory Reasoning for LLM-Based Autonomous Driving](https://arxiv.org/abs/2611.32209)
+  - Zuyi Guo, Xianjie Dai, Lei Yang, Xiaocong Zhao, Jingguang Li, Kitae Jang, Heye Huang
+  - Publish Date: 2026.11.24
+  - Code: [XMind](https://github.com/xiangxiangliuwo/XMind)
+  - Task: Reasoning
+  - Summary：
+    - XMind is a training-free framework that enables LLM-based autonomous driving to "Think Twice" through cross-memory reasoning, integrating working memory of recent traffic states with episodic memory of critical risk events.
+    - The agent cross-checks its initial decision against retrieved historical experience and makes a second decision guided by retrieved evidence when a conflict arises; reliable episodic memory is built via counterfactual rollouts under perturbed traffic conditions and stored as structured risk capsules.
+    - In closed-loop highway simulations XMind achieves success rates of 83.3-93.3%, exceeding the strong baseline by 6.6 percentage points on average, and shows lower decision risk on unseen real-world high-risk interactions in K-Risk.
+
+- [VLG-Drive: Unifying Vision-Language and Geometric Priors for Autonomous Driving](https://arxiv.org/abs/2611.31952)
+  - Junge Zhang, Jie Zhu, Yanqi Jia, Xiangyu Xu, Zixun Huang, Wenbin He, Xin Li, Jiachen Li, Liu Ren
+  - Publish Date: 2026.11.24
+  - Task: Planning
+  - Summary：
+    - VLG-Drive unifies frozen vision-language and geometric foundation models through a lightweight fusion interface and a planner trained from trajectory labels.
+    - The interface fuses paired VLM and geometry features at each camera-grid cell via a geometry-anchored residual, and a command-conditioned planner predicts the ego trajectory.
+    - It achieves 31.78 EPDMS on NavHard under perturbed initial states and 88.27 PDMS on NavTest from cameras alone, and outperforms compared planners in closed-loop HUGSIM scenarios.
+
+- [Pruning Autonomous Driving VLAs: What to Preserve for Reasoning and Action](https://arxiv.org/abs/2611.31240)
+  - Seongchan Kim, Soowon Son, Sangoh Kim, Hyunah Ko, Eunbeen Hong, Hyunkoo Lee, Sanghyun Lee, WonJun Moon, Kihong Kim, Dongyeon Son, Woongchan Nam, Seungryong Kim
+  - Publish Date: 2026.11.23
+  - Project Page: [MoOP](https://cvlab-kaist.github.io/MoOP)
+  - Task: Reasoning
+  - Summary：
+    - MoOP is a structured pruning method for reasoning autonomous driving VLAs that combines Taylor importance ranks from reasoning and trajectory objectives for VLM pruning and aggregates stepwise importance to select a fixed subset of action-expert MLP channels.
+    - At 24.0% total parameter reduction, VLM-only pruning with MoOP matches or slightly outperforms the strongest baselines in driving while retaining 94.0% of the dense model's LingoQA score; at 30.0% reduction, it degrades much less and is the only method whose reasoning does not collapse.
+    - Removing 93.75% of expert MLP channels increases total parameter reduction to 39.4%, yielding a 1.37x end-to-end inference speedup and 36.6% lower peak memory than the dense model without post-pruning fine-tuning.
+
+- [DriveDreamer-RSI: Recursive Self-Improvement of Driving Perception and Agentic Data Generation](https://arxiv.org/abs/2611.30671)
+  - Dingyi Yao, Tingdong Yu, Guosheng Zhao, Chaojun Ni, Xiaofeng Wang, Jiming Mao, Guan Huang, Lihui Peng, Zheng Zhu
+  - Publish Date: 2026.11.23
+  - Task: Perception
+  - Datasets: [nuScenes](https://www.nuscenes.org/)
+  - Summary：
+    - DriveDreamer-RSI is a framework for recursive self-improvement of driving perception and agentic data generation through feedback between perception learning and data construction.
+    - It combines Gap-Guided Target Adaptation in an outer loop, vision-language agent scene editing in an inner loop, and Learning-Feedback-Driven Strategy Refinement across rounds.
+    - On the nuScenes validation set, DriveDreamer-RSI surpasses the dataset-replay baseline by 4.09 mAP and 4.13 NDS points using approximately half the synthetic frames.
+
+- [ROSE-Drive: Runtime Orchestration and System Evolution for Autonomous Driving](https://arxiv.org/abs/2611.30438)
+  - Qihang Huang, Zhidong Wang, Zirui Li, YuJie Yan, Jingsong Liang, Shiyu Fang, Collister Chua, Zhan Chen, Chen Lv
+  - Publish Date: 2026.11.23
+  - Task: End-to-End
+  - Datasets: [Bench2Drive](https://github.com/Thinklab-SJTU/Bench2Drive)
+  - Summary：
+    - ROSE-Drive is a model-agnostic framework that jointly orchestrates driving execution and computation by coordinating frozen driving models with driving skills, perception tools, and feedback controllers.
+    - It uses a distilled vision-language model to propose driving tasks and scene relations, while shared physical state and persistent tasks support capability composition, task continuity, and adaptive scheduling.
+    - Evaluations on Bench2Drive and Fail2Drive show accumulated capability and transfer, with driving score gains on Longest6 and over 71% of control steps skipping new model inference.
+
+- [AgentMoT: An Agentic Mixture-of-Transformers for End-to-End Autonomous Driving](https://arxiv.org/abs/2611.30389)
+  - Qihang Huang, Collister Chua, YuJie Yan, Shiyu Fang, Zhan Chen, Haoran Xu, Zirui Li, Chen Lv
+  - Publish Date: 2026.11.23
+  - Task: End-to-End
+  - Datasets: [Bench2Drive](https://github.com/Thinklab-SJTU/Bench2Drive)
+  - Summary：
+    - AgentMoT introduces a Mixture-of-Transformers with built-in agent reasoning and system scheduling, combining agent, world, and action experts into three jointly trained pathways for direct-action, vision-language-action, and world-action computation.
+    - A Router selects a native pathway while an agent expert supplies reasoning and selects skills, with execution feedback raising wake-up requests and a self-scheduler deciding whether to reconsider decisions, guided by a relative-capability principle.
+    - It achieves state-of-the-art results on Bench2Drive v0.0.3 and v0.0.4 with 94.48/92.33 driving score and 85.45/82.73% success rate, and ablations show gains from closed-loop agent learning, two-view queries, and event-triggered wake-up.
+
+- [Hidden Hazards: Placement-Controlled Camera Degradation and Training-Free Temporal Repair for Driving VLA Models](https://arxiv.org/abs/2611.38009)
+  - Zikun Guo, Chongchong Song
+  - Publish Date: 2026.11.23
+  - Task: Planning
+  - Datasets: [nuScenes](https://www.nuscenes.org/)
+  - Summary：
+    - Introduces a hazard-indexed camera-degradation benchmark for end-to-end driving that places glare or lens occlusion either over an annotated hazard or at a matched position away from it, alongside tunnel-exit overexposure, fog, and rain.
+    - Experiments with three driving vision-language-action models on nuScenes show that concealing hazards alters plans, while matched-position degradation leaves plans unchanged; some models increase speed when hazards are concealed and show higher collision rates.
+    - Proposes a training-free temporal reference fill that detects degraded regions relative to the last clean frame, refills small regions, and substitutes the reference for largely lost frames, reducing collision rates under degrading conditions.
+
+- [SAGE-Drive: Benefit-Aware Adaptive Reasoning for Autonomous Driving Planning](https://arxiv.org/abs/2611.29947)
+  - Donglei Rong, Wenbin Yao, Congcong Bai, Xi Gao, Qiaoqiao Ren, Sheng Jin, Cheng Xu
+  - Publish Date: 2026.11.23
+  - Task: Planning
+  - Summary：
+    - SAGE-Drive is a benefit-aware adaptive reasoning framework for autonomous driving planning that predicts the benefit of explicit reasoning, i.e., the reduction in planning error, using geometric features of the initial no-reasoning trajectory and multimodal scene information, invoking explicit reasoning only for the highest-predicted-benefit scenarios under a predefined reasoning budget.
+    - Analysis of 1,497 paired driving scenarios shows explicit reasoning improves planning accuracy in 53.5% of cases but degrades it in 46.5%, yielding a near-zero average benefit and motivating selective reasoning.
+    - With a 20% reasoning budget, SAGE-Drive achieves an average displacement error of 1.5191 m versus 1.5252 m for random selection, and at a 35% budget reaches 1.5148 m, close to the 1.5141 m obtained when reasoning is applied to every scenario.
+
+- [Generating Safety-Critical Driving Scenarios from Role-Typed Signal Temporal Logic Specifications Drafted by Large Language Models](https://arxiv.org/abs/2611.29800)
+  - Zifan Zeng, Qunli Zhang, Peng Wang, Shiming Liu, Feng Liu, Zheng Hu
+  - Publish Date: 2026.11.22
+  - Task: Planning
+  - Datasets: [nuScenes](https://www.nuscenes.org/)
+  - Summary：
+    - Proposes representing each safety-critical driving scenario as a role-typed signal temporal logic specification, drafted by a large language model and accepted by a type checker.
+    - Uses a compiler to derive an optimization that edits diffusion model samples with the smallest change satisfying the specification, while a monitor of the same specification decides acceptance.
+    - On nuScenes and CommonRoad, produces valid scenarios at a higher rate than a weighted objective tuned per scenario type and shows that learned planners fail more often on generated scenarios, with fine-tuning reducing failure rates.
+
+- [AlpaSafe: Risk-Aware Trajectory Selection for Vision-Language-Action Models in Autonomous Driving](https://arxiv.org/abs/2611.28509)
+  - Qiren Wang, Mingyu Guo, Weisong Shi
+  - Publish Date: 2026.11.21
+  - Task: Planning
+  - Datasets: [AlpaSim](https://github.com/NVlabs/alpasim)
+  - Summary：
+    - AlpaSafe is a risk-aware trajectory selector that reuses the scene representation a frozen driving VLA computes while proposing its candidates, reading the last hidden token of the VLA's prompt prefill instead of relying on a purpose-trained scene or world model with inference-time rollouts.
+    - A lightweight head trained on closed-loop simulation outcomes fuses this token with each candidate trajectory to predict a relative score and collision/offroad logits; a fixed rule removes candidates dominated on the two risk logits and selects the highest-scoring candidate among those remaining, adding neither rollouts nor VLA training.
+    - On 525 AlpaSim scenes, AlpaSafe outperforms Alpamayo's default first-sample rule and uniform random selection in selected regret and top-1 agreement, reducing the collision-at-fault or offroad rate from 6.41% and 6.10% to 4.93%, with 1.7M parameters and 0.75 ms per decision.
+
+- [Generalist Action Critic: Harnessing Frontier Models in Autonomous Driving](https://arxiv.org/abs/2611.27804)
+  - Yun Yan, Shizhi Hu, Zhichao Li, Yang Guan, Shiqi Liu, Jiaxin Gao, Xiangteng Zhang, Wenbo Ding, Jiuhua Zhao, Hui Guo, Xintao Yan, Keqiang Li, Shengbo Eben Li
+  - Publish Date: 2026.11.20
+  - Task: Planning
+  - Datasets: [NAVSIM](https://github.com/autonomousvision/navsim)
+  - Summary：
+    - Generalist Action Critic (GAC) is a zero-shot framework that combines frontier models' general-purpose reasoning with the planning competence of specialized driving models through an inference-time harness.
+    - In GAC, specialized planners generate multiple candidate trajectories and make an initial selection, while a frozen frontier model acts as an action critic that assesses the selected trajectory against scene evidence and either retains it or reselects from available candidates.
+    - On HUGSIM, GAC raises DrivoR's HD-Score to 43.2 and improves closed-loop driving safety across three planners, with relative HD-Score gains of up to 32.1%; on NAVSIM v1, it corrects up to 52.13% of eligible unsafe trajectory selections while introducing new failures in only 0.67% of originally high-quality selections.
+
+- [Seeing Is Not Steering: Where Verifiable Reasoning Can Enter an End-to-End Driving Planner](https://arxiv.org/abs/2611.27638)
+  - Gautam Kumar Jain, Atharva Mahindrakar, Shubham Phoolari, Ignacio Alvarez, Carsten Markgraf, Constanze Hungar, Christoph Lauer, Julian Staehler
+  - Publish Date: 2026.11.20
+  - Task: Planning
+  - Summary：
+    - Studies where verifiable scene reasoning can enter a frozen Drive-JEPA end-to-end planner, using a fine-tuned vision-language model to state scene facts.
+    - A rule-based fact check rejects or shortens paths that contradict stated facts, gaining 2.4 EPDMS points on navhard, though the margin over a frame-only control remains statistically uncertain.
+    - Exact map and annotation facts yield a 3.6-point margin
+
+- [FastRoverVLA: Fast Vision-Language-Action Execution for Off-Road Autonomous Driving](https://arxiv.org/abs/2611.26242)
+  - Changtao Zhao, Yingxue Guan, Li Wang, Shijie Zhao, Yuhang Zhang, Shengkai Zhang, Qing Wang, Ziying Song
+  - Publish Date: 2026.11.19
+  - Code: [FastRoverVLA](https://github.com/ADEPT-ORG/FastRoverVLA)
+  - Task: Planning
+  - Summary：
+    - FastRoverVLA decouples visual plan generation from motion-conditioned execution, maintaining decoded plans between visual predictions without requiring backbone features or an additional learned driving policy.
+    - It aligns a speed-curvature action buffer with measured motion, integrates the corrected remainder into a local trajectory, and uses a bounded refresh rule to set a short or long reuse budget based on plan roughness.
+    - On ORAD-3D and RELLIS-3D, it reduces FDE by 18.0% and 36.7% at request rates of 6.0% and 4.8%, while reducing Qwen3-VL request-processing cost by factors of 16.6 and 20.8 under serial replay.
+
+- [TuringPAI: A Foundation for On-Device Physical AI](https://arxiv.org/abs/2611.25474)
+  - Qiman Wu, Hanlin Chen, Yuhua Wei, Mingyuan Wang, Shaman Tang, Minghao Li, Rui Xin, Xingye Liu, Zhichao Yang, Yiqi Yu, Hongyan Pei, Xiaowen Tian, YingYing Liu, Shiwen Liu, Jiahui Hu, Yizhao Wang, Yuheng Zhang, Anhua Liu, Yue He, Shuang Su, Da Zhu, Hua Zhou, Pengfei Diao, Haojie Yang, Weichao Huang, Hang Zhang, Honggou Yang, Xianming Liu
+  - Publish Date: 2026.11.19
+  - Task: End-to-End
+  - Summary：
+    - TuringPAI is a family of on-device Physical AI models comprising TuringPAI-VL for shared vision-language understanding, TuringPAI-Drive for autonomous driving, and TuringPAI-Embodied for robotic manipulation.
+    - TuringPAI-VL is a 0.65B model built on HybridViT-MLQ with Multi-scale Latent Queries, supporting general multimodal understanding and geometric perception while providing a shared initialization for downstream VLA models.
+    - TuringPAI-Drive generates trajectories
+
+- [DRIFT: Detachable Reasoning for Runtime-Flexible and Efficient End-to-End Driving](https://arxiv.org/abs/2611.24719)
+  - Emad Aghajanzadeh, Bethany Anne Wong, Leonhard Kunze, Moritz Thoma, Maximilian Forstenhäusler, Nael Fasfous, Manoj Rohit Vemparala, Pierpaolo Mori, Christos Anagnostopoulos, Daniel Mueller-Gritschneder, Ulf Schlichtmann
+  - Publish Date: 2026.11.18
+  - Project Page: [DRIFT](https://drift-e2e.github.io/)
+  - Task: End-to-End
+  - Datasets: [NAVSIM](https://github.com/autonomousvision/navsim), [Bench2Drive](https://github.com/Thinklab-SJTU/Bench2Drive), [AlpaSim](https://github.com/NVlabs/alpasim)
+  - Summary：
+    - DRIFT is an end-to-end autonomous driving framework that integrates a lightweight language model for visual question answering and action commentary by projecting intermediate driving representations into the language embedding space.
+    - It introduces a runtime-flexible planning module trained on surrogate reasoning features distilled from the language model, allowing inference with either the language model or surrogate features while bypassing the language model when needed.
+    - With 255M parameters, DRIFT reaches up to 97.03 Driving Score and 89.39% Success Rate on Bench2Drive and achieves competitive results on NAVSIM and AlpaSim at lower computational cost than existing VLM-based approaches.
+
+- [Urban State Representation for Autonomous Mobility: A Survey of Multimodal Perception, Architectures, Datasets, and Benchmarks](https://arxiv.org/abs/2611.28129)
+  - Binay Kumar Singh, Niels Da Vitoria Lobo
+  - Publish Date: 2026.11.18
+  - Code: [Awesome-Urban-State-Representation](https://github.com/binayksingh/Awesome-Urban-State-Representation)
+  - Task: Perception
+  - Summary：
+    - Introduces the Urban State Representation (USR), a georeferenced, layered, time-varying, uncertainty-aware state that sensing platforms can write to and downstream tasks can read from.
+    - Organizes sensing platforms, cross-view matching, fusion operators, 3D geometric foundation models, end-to-end and vision-language-action models, and generative world models in one taxonomy.
+    - Compiles 26 urban datasets and simulators, provides a metric glossary and trend analysis, and proposes the USR-5 five-test protocol plus six open problems.
+
+- [Teaching VLMs What to Say, Not How to Reason: Rethinking Counterfactual Reasoning in Autonomous Driving](https://arxiv.org/abs/2611.24376)
+  - Hayeon Oh, Donghwan Lee
+  - Publish Date: 2026.11.18
+  - Project Page: [Project Page](https://ophd-hahao.github.io/projects/Rethink-CF/)
+  - Task: Reasoning
+  - Summary：
+    - Examines whether counterfactual reasoning in VLM-based autonomous driving mitigates shortcut learning or merely shifts it from visual representations to linguistic patterns.
+    - Finds that counterfactual reasoning shifts the action distribution toward more conservative behaviors while increasing uncertainty in reasoning and decision-making, and this effect persists under reinforcement fine-tuning.
+    - Visual attention and causal intervention analyses suggest that counterfactual reasoning does not induce genuine causal reasoning grounded in visual evidence, but acts as a linguistic shortcut that teaches models what to say rather than how to reason.
+
+- [TrajWAM: Trajectory-Conditioned Future Learning for Vision-Language Driving](https://arxiv.org/abs/2611.24192)
+  - Xuerui Fang, Gulimila Kezierbieke, Chen Wangxing, Hui Li
+  - Publish Date: 2026.11.18
+  - Code: [TrajWAM](https://github.com/FangWD520/TrajWAM)
+  - Task: Planning
+  - Datasets: [Bench2Drive](https://github.com/Thinklab-SJTU/Bench2Drive)
+  - Summary：
+    - TrajWAM is a trajectory-conditioned World Action Model that improves vision-language driving through auxiliary bird's-eye-view future learning.
+    - An ego-trajectory query conditions DINOv3-aligned BEV predictions from shared planner representations, combining factual reconstruction under the executed trajectory with one-sided feature separation under an unlabeled perturbed trajectory.
+    - Native inference directly generates waypoints and bypasses the auxiliary future-prediction branch; on all 220 Bench2Drive routes, TrajWAM achieves 91.53 Driving Score and 75.45% Success Rate.
+
+- [Learning Agent-Centric Vision-Language-Action World Models for Autonomous Driving](https://arxiv.org/abs/2611.22880)
+  - Guoqing Wang, Pin Tang, Xiangxuan Ren, Chao Ma
+  - Publish Date: 2026.11.17
+  - Task: Planning
+  - Summary：
+    - Introduces AgentWorld, an agent-centric VLA world model that uses discrete agent tokens jointly for reasoning and trajectory planning.
+    - Dynamically grounds each token to a surrounding agent with state information such as semantic identity, 3D geometry, motion, and interaction context.
+    - Learns these tokens through explicit geometric grounding, reasoning-oriented supervised fine-tuning, and agent-oriented reinforcement learning, improving planning in open-loop and closed-loop experiments.
+
+- [STA: A Split Temporal Adversary Method for Evaluating Robustness of Multimodal RL-based Driving Policies](https://arxiv.org/abs/2611.20765)
+  - Shenghao Xiong, Xiaolin Chang
+  - Publish Date: 2026.11.16
+  - Task: Planning
+  - Datasets: [CARLA](https://carla.org/)
+  - Summary：
+    - STA formulates multimodal temporal attacks as a unified decision process that jointly optimizes attack timing and modality selection under realistic policy-aware and budget-constrained settings.
+    - STA introduces a unified multimodal temporal perturbation mechanism using historical states and a split multimodal adversarial decision mechanism that leverages the victim policy's clean actions to identify sensitive decision patterns.
+    - Experiments in CARLA show that STA more than doubles the collision rate of the strongest baseline against PPO while using 17.8% fewer attack attempts, and it generalizes to a VLM-based driving policy.
+
+- [Competent Autonomous Driving Through Fine Tuning Vision Language Action Models with Symbolic Traffic Rules](https://arxiv.org/abs/2611.20648)
+  - Barkin Dagda, Vinal Asodia, Iman Sharifi, Peng Wei, Saber Fallah
+  - Publish Date: 2026.11.16
+  - Task: End-to-End
+  - Datasets: [CARLA](https://carla.org/)
+  - Summary：
+    - Presents a rule-guided Vision-Language-Action framework that incorporates symbolic traffic-rule feedback into policy optimisation for autonomous driving.
+    - Formalises selected UK Highway Code provisions as executable first-order logic rules using PyReason, covering speed adaptation, following distance, and road-user priority.
+    - Combines supervised fine-tuning on expert demonstrations with reinforcement learning using a reward that encourages encoded-rule compliance and penalises deviations from expert actions; offline CARLA evaluation improves action prediction accuracy and rule compliance, with the best variant raising overall rule pass rate from 92.9% to 97.6%.
+
+- [Instructions Before Actions: Prospective and Retrospective Language Supervision for Driving Vision-Language-Action Data](https://arxiv.org/abs/2611.20631)
+  - Angel Martinez-Sanchez, Ross Greer
+  - Publish Date: 2026.11.16
+  - Task: Planning
+  - Summary：
+    - Develops ADVLAT-Engine to synchronize spoken instructions, road-scene video, and vehicle trajectories, distinguishing prospective instructions issued before an action from retrospective labels written after observing it.
+    - Compares three navigation apps on 48 replayed routes and evaluates four open driving VLAs, finding fine-tuning reduces passenger-drive trajectory error by 23-59% while counterfactual instructions reveal stronger responsiveness at real intersections.
+    - Separates maneuver prediction from instruction-following and establishes a framework for comparing prospective and retrospective supervision for driving VLA models.
+
+- [Vision-Language Truck Driving Advisories Grounded in Provincial Rules and Forecast Risks](https://arxiv.org/abs/2611.28079)
+  - Xintong Jiang, Shucheng Huang, Qiaoxuan Zhang, Jincheng Xu, Yukun Lu
+  - Publish Date: 2026.11.16
+  - Task: Planning
+  - Summary：
+    - Proposes a data generation and distillation framework integrating structured scene understanding, risk forecasting, and traffic-rule retrieval to generate truck driving decisions and natural-language advisories with consistency checks.
+    - Uses an 8B teacher to create records and distills a 3B-parameter student model for onboard deployment.
+    - Introduces a dashcam dataset covering four Canadian provinces and reports 94.6% consistency, 26.2% early risk announcement, and 97.7% advisory conformity to provincial traffic rules.
+
+- [ReactBench-AD: Do Driving VLAs and World-Action Models React to Imminent Hazards in Their Path?](https://arxiv.org/abs/2611.20011)
+  - Nikos Theodoridis, Reenu Mohandas, Sushil Sharma, Ciarán Hogan, Ganesh Sistu, Anthony Scanlan, Tim Brophy, Ciarán Eising
+  - Publish Date: 2026.11.15
+  - Task: Planning
+  - Datasets: [NVIDIA PhysicalAI](https://huggingface.co/datasets/nvidia/PhysicalAI-Autonomous-Vehicles), [NAVSIM](https://github.com/autonomousvision/navsim)
+  - Summary：
+    - Introduces ReactBench-AD, a benchmark measuring how driving models react to objects appearing in the ego vehicle's path using real NAVSIM and PhysicalAI-Autonomous-Vehicles scenes.
+    - Composites a crossing pedestrian, standing pedestrian, or stationary car consistently across all camera views and history frames to form pixel-level counterfactual pairs.
+    - Finds that four VLAs and two WAMs react weakly, while short fine-tuning of ReCogDrive on edited scenes substantially improves hard braking for imminent hazards.
+
+- [Do VLMs Really Look at the Road? A Diagnostic Evaluation for Autonomous Driving](https://arxiv.org/abs/2611.19184)
+  - Shankar Gangisetty, Muskan Singh, C V Jawahar
+  - Publish Date: 2026.11.14
+  - Task: Reasoning
+  - Datasets: [nuScenes](https://www.nuscenes.org/), [BDD100K](https://bdd-data.berkeley.edu/)
+  - Summary：
+    - Introduces a diagnostic evaluation framework that probes whether VLMs base safety-critical driving decisions on visual evidence or rely on language priors, answer biases, and dataset regularities.
+    - Evaluates open-source general, driving, and spatial-reasoning VLMs across Adverse Weather and Junctions & Intersections tasks, with a nuScenes spatial reasoning extension and four diagnostic protocols.
+    - Finds that competitive overall accuracy conceals systematic failure modes, including affirmation bias, limited sensitivity to counterfactual scene changes, near-chance performance on negated questions, and confident driving decisions without visual input.
+
+- [SuperGlance: Driving at a Glance with a Vision-Language Model](https://arxiv.org/abs/2611.19138)
+  - Jieyuan Pei, Xin Yan, Mingwei Xu, Haiyi Zhang, Siyu Zou, Zhangyi Hu, Zhuoxuan Li, Yuguang Yang, Rongjunchen Zhang, Cheng Chi, Hui Xiong, Yan Wang
+  - Publish Date: 2026.11.14
+  - Project Page: [SuperGlance](https://guobapei.github.io/SuperGlance/)
+  - Code: [SuperGlance](https://github.com/GuobaPei/SuperGlance)
+  - Task: Planning
+  - Datasets: [NAVSIM](https://github.com/autonomousvision/navsim), [AlpaSim](https://github.com/NVlabs/alpasim)
+  - Summary：
+    - SuperGlance reads a decoder-only VLM's hidden state to turn it into an encoder-style driving policy that scores a fixed set of 5,273 candidate trajectories.
+    - It uses offline-computed rewards for reward-weighted supervised targets and reinforcement learning, while multiple-choice training preserves the VLM's visual question-answering abilities.
+    - It plans in 84 ms of GPU time, six times faster than Qwen-Drive-1.0, and performs at least as well on NAVSIM, PAI-AV, and WOD-E2E.
+
+- [Evaluating Video LLMs' Understanding of Corner Cases in Autonomous Driving](https://arxiv.org/abs/2611.16767)
+  - Gabriel Manalu, Minh Son Hoang, Hyeontaek Hwang, Jaesung Lee, Hyojin Choi, Tran Tuan Phong, Seon Kwon Kim, Saad Wazir, Daeyoung Kim
+  - Publish Date: 2026.11.12
+  - Task: VQA
+  - Summary：
+    - Introduces DashBench, a benchmark for evaluating Video LLMs on safety-critical driving corner cases using 1,709 carefully curated driving videos across collision-related and rare non-collision scenarios.
+    - Evaluates 25 Video LLMs with extensive prompts and open-ended question answering, revealing that all evaluated models perform substantially below the threshold required for safety-critical driving applications.
+    - Diagnoses common failures such as misjudging or missing dangerous events and hallucinating non-existent agents or actions in natural language explanations.
+
+- [From Foundation VLM to Versatile Driving VLM: A Triplet Incremental Training Approach](https://arxiv.org/abs/2611.16727)
+  - Shengtao Wu, Zichao Dong, Weixuan Qiao, Xiaolu Liu, Xin Zhan, Junbo Chen, Jianke Zhu
+  - Publish Date: 2026.11.12
+  - Task: End-to-End
+  - Summary：
+    - Presents the Triplet Incremental Training Framework, a non-intrusive paradigm that instills 3D geometric awareness into a general VLM backbone while preserving its open-world capabilities.
+    - Uses automatically constructed (image, depth, QA pair) triplets with a tri-stream pipeline combining an unfrozen primary VLM, an auxiliary depth stream for geometric constraints, and a frozen twin VLM with logit-level KL distillation; the depth branch is discarded at deployment for zero inference overhead.
+    - Evaluates across four benchmarks covering 3D spatial perception, driving-oriented language reasoning, end-to-end planning, and general multimodal understanding, outperforming state-of-the-art driving VLMs while retaining general reasoning capabilities.
+
+- [CARE-Drive: Coupled Alternating Refinement for Ego-trajectories](https://arxiv.org/abs/2611.15360)
+  - Xiao Ma, Yijun Chen, Zhiquan Hu, Jicheng Zhao, Ran Ji, Yuming Li, Chuang Dai
+  - Publish Date: 2026.11.11
+  - Task: Planning
+  - Datasets: [NAVSIM](https://github.com/autonomousvision/navsim)
+  - Summary：
+    - CARE-Drive decomposes trajectory refinement into waypoint residual correction and position-conditioned heading generation using specialized position and heading experts.
+    - The backbone provides predictive representations and a base trajectory through imitation learning and a future-token auxiliary task, while the frozen-backbone experts are optimized alternately with supervised initialization and reinforcement fine-tuning.
+    - On NAVSIM v1, CARE-Drive achieves 88.8 PDMS, improving by 2.4 points over unrefined base trajectories, with ablations supporting the specialized experts and staged training.
+
+- [Towards Robust Vision-Language Reasoning: A Multi-Stage Optimization Pipeline with Masked Diffusion Model](https://arxiv.org/abs/2611.15238)
+  - Shunming Liu, Huaxiao Liu, Yajing Sun, Pei Huang
+  - Publish Date: 2026.11.11
+  - Task: Planning
+  - Datasets: [nuScenes](https://www.nuscenes.org/), [NAVSIM](https://github.com/autonomousvision/navsim)
+  - Summary：
+    - Proposes a multi-stage optimization pipeline for discrete diffusion vision-language model architectures without auxiliary action experts or specialized mixture-of-experts Transformers, spanning post-training and inference.
+    - Optimizes planning-input representations during supervised fine-tuning to suppress hallucinations, introduces metric-guided diversity filtering during reinforcement learning, and proposes Dynamic Autonomous Driving Decoding at inference time.
+    - Develops Masked Diffusion Drive (MD-Drive), reporting a 29.7% performance improvement over the unoptimized model and better performance than autoregressive VLM baselines with the same architecture on NAVSIM, nuScenes, and DriveCoT.
+
+- [Can MLLMs Reason over Surround-View Driving Videos? A Multi-View Autonomous Driving QA Benchmark](https://arxiv.org/abs/2611.15225)
+  - Shunming Liu, Jianyi Peng, Cheng Li, Lu Hou, Pei Huang, Yajing Sun, Huaxiao Liu
+  - Publish Date: 2026.11.11
+  - Task: VQA
+  - Datasets: [AlpaSim](https://github.com/NVlabs/alpasim)
+  - Summary：
+    - MVDriveBench is a high-information-density surround-view video QA benchmark for autonomous driving, featuring synchronized multi-view inputs, spatio-temporal understanding, and reasoning-chain-oriented evaluation.
+    - The benchmark defines 12 categories of QA tasks spanning the full reasoning pipeline from low-level visual perception to high-level driving decision-making, enabling systematic evaluation of MLLMs in complex driving environments.
+    - Evaluation of 23 open-source, closed-source, and expert MLLMs shows insufficient surround-view spatio-temporal reasoning, and closed-loop evaluations in AlpaSim reveal a correlation between such reasoning ability and closed-loop driving performance.
+
+- [AutoVLA-D: Learn a Trajectory-Geometric Condition from Reasoning for Autonomous Driving VLA](https://arxiv.org/abs/2611.12382)
+  - Yuguang Yang, Zhewen Tan, Canyu Chen, Linlin Yang, Cheng Chi, Chunyang Liu, Kehua Sheng, Jinyu Yang, Baochang Zhan, Bo Zhang, Yan Wang, Xianbin Cao
+  - Publish Date: 2026.11.09
+  - Code: [AutoVLA-D](https://github.com/ShivaTeam/AutoVLA-D)
+  - Task: Planning
+  - Datasets: [nuScenes](https://www.nuscenes.org/), [NAVSIM](https://github.com/autonomousvision/navsim)
+  - Summary：
+    - AutoVLA-D introduces TrajCond, a discrete trajectory-geometric condition for VLA planning, represented as a 1D-Brohan differential action trajectory.
+    - It uses a two-stage training framework and simultaneously autoregressively generates discrete and numeric trajectories before final continuous trajectory prediction.
+    - Experiments on NAVSIM navtest, nuScenes, and NeuroNCAP show discrete trajectories are weaker as direct outputs but more effective as TrajCond, improving final continuous trajectory prediction across closed-loop and open-loop driving benchmarks.
+
+- [DeltaForge: A Post-hoc Mixture-of-Experts VLA for Multi-Domain Autonomous Driving](https://arxiv.org/abs/2611.11856)
+  - Bingzhang Wang, Mo Poorsartep, Yasaman Esfandiari
+  - Publish Date: 2026.11.09
+  - Task: End-to-End
+  - Summary：
+    - DeltaForge is a post-hoc mixture-of-experts VLA for multi-domain autonomous driving that consolidates N independently finetuned per-domain models into a single multi-domain model from their weights and a small proxy set.
+    - It uses SVD to decompose weight updates into a shared part and tiny domain-specific parts, then trains cooperating clip-level blind routers over VLM reasoning experts and flow-matching dynamics experts.
+    - Across six diverse driving domains, DeltaForge approaches per-domain expert accuracy, surpasses merging, routing, centralized, and federated baselines near single-model cost, and can add new domains by projecting their weight updates onto the shared basis without end-to-end retraining.
+
+- [DriveFoundry: Co-Evolving Data and Model for Efficient Closed-Loop Iteration in Autonomous Driving](https://arxiv.org/abs/2611.11532)
+  - Ziyang Yao, Yuncheng Jiang, Fang Li, Haochen Liu, Shaoqing Xu, Wen Zhang, Xiangyang Chu, Zibin Guo, Jiale Hou, Chuang Wan, Jia Hua, Gengzhao Xiang, Xiaoran Luo, Chong He, Yuechen Luo, Junzhe Wang, Zhiyu Sun, Jun Zhang, Wei Li, Lei Li, Hongwei Xie, Bing Wang, Yuannan Shen, Jianwei Cui, Guang Chen, Hangjun Ye, Jingwei Zhao
+  - Publish Date: 2026.11.08
+  - Project Page: [Xiaomi-Drive-o1](https://Xiaomi-EV.github.io/Xiaomi-Drive-o1)
+  - Task: Planning
+  - Datasets: [AlpaSim](https://github.com/NVlabs/alpasim)
+  - Summary：
+    - DriveFoundry is a closed-loop framework that couples structured causal data refinement with adaptive inference to improve iteration efficiency under data and computation budgets.
+    - Its Data Engine builds traceable scene-candidate records with counterfactual annotations and uses verified model failures to guide VLM-assisted annotation and expert correction.
+    - Xiaomi-Drive-o1 unifies Perception, Causation, Action, World, and Value in a shared vision-language backbone, with adaptive inference matching full reasoning performance using only 28% of tokens.
+
+- [Locating and Repairing Domain Shift in VLM Trajectory Planning](https://arxiv.org/abs/2611.10720)
+  - Zhihong Cui, Hengyu Liu, Michael Alexander Riegler, Guandong Xu, Amir Taherkordi, Tor Skeie
+  - Publish Date: 2026.11.07
+  - Code: [MoLaRx](https://github.com/ZhihongCui/MoLaRx)
+  - Task: Planning
+  - Datasets: [nuScenes](https://www.nuscenes.org/), [Argoverse](https://www.argoverse.org/)
+  - Summary：
+    - Challenges the view of cross-city domain shift in VLM trajectory planners as a single quantity, showing via activation patching that shift is structured along modality and layer axes.
+    - Introduces MoLaRx, a locate-then-repair framework using Causal Importance Score to estimate a modality-layer shift tensor and CIS-Guided Selective Repair to apply matched operators per zone.
+    - Evaluates on LFM2-VL-1.6B, Qwen2-VL-2B, and PaliGemma2-3B across nuScenes and Argoverse 2, reporting the lowest cross-city trajectory-error gap among adaptation methods with 50-60% fewer trainable parameters and lower inference latency.
+
+- [Sharing the Road: LLM-Based Bargaining in Mixed-Autonomy Traffic](https://arxiv.org/abs/2611.09004)
+  - Lingxiao Zhou, Di Chen, Jia Li
+  - Publish Date: 2026.11.06
+  - Task: Reasoning
+  - Summary：
+    - Develops a bargaining framework based on large language models for mixed-autonomy traffic, where autonomous and human-driven vehicle agents negotiate road-space allocations under heterogeneous objectives and private information.
+    - Examines bargaining behavior, coordination, and resource utilization through controlled experiments varying traffic composition, agent objectives, and traffic-domain knowledge.
+    - Shows that negotiated allocations respond to relative traffic density without strict proportional sharing, while fairness-oriented objectives improve agreement rates but do not necessarily yield equally high road-space utilization.
+
+- [WAM-Sim0.1: World Anchored Memory Meets Online RL for Consistent and Realistic Driving Simulation](https://arxiv.org/abs/2611.07939)
+  - Jiahao Cui, Jiaye Li, Wenhao Zhang, Yaoyi Li, Shan Luan, Quanhui Tang, Jianhua Han, Lin Cheng, Hang Xu, Siyu Zhu
+  - Publish Date: 2026.11.05
+  - Project Page: [WAM-Sim](https://fudan-generative-vision.github.io/WAM-Sim)
+  - Task: Perception
+  - Datasets: [nuScenes](https://www.nuscenes.org/)
+  - Summary：
+    - WAM-Sim is a driving world model anchored by persistent hierarchical memory to address structural drift, identity drift, and quality decay over long rollouts.
+    - It uses online flow-matching reinforcement learning with hierarchy-aligned visual rewards and a vision-language model physical judge to improve visual fidelity and physical plausibility.
+    - On nuScenes, it achieves strong generation and perception metrics and mitigates structural and identity drift over minute-scale rollouts.
+
+- [Action-Conditioned VLM Monitoring for Autonomous Vehicle Semantic Anomalies](https://arxiv.org/abs/2611.07540)
+  - Daniel Adejumo, Omkar Ankalkope, Kunal Runwal, Aliasghar Arab
+  - Publish Date: 2026.11.05
+  - Task: Reasoning
+  - Summary：
+    - Studies action-conditioned monitoring of autonomous-vehicle behavior in semantically unusual driving scenes by comparing a VLM-predicted scene-required action with the realized ego-motion trajectory under an explicit compatibility rule.
+    - Contributes a six-field taxonomy of 112 paired scenarios spanning both failure polarities, including 42 derived from documented incidents, and a generated video corpus with estimated trajectories.
+    - An exploratory two-stage monitor on 235 clips from 15 scenario families achieves 83.0% accuracy and anomaly recall 0.773 with a fixed T-2.5 s window, versus 74.5% and 0.536 for a single-stage video-only baseline, with specificity 0.880 versus 0.928.
+
+- [Bug2Scenario: Root-Cause-Preserving Test Scenario Amplification for Autonomous Driving Software](https://arxiv.org/abs/2611.06229)
+  - Yuchen Cao, Zhenyu Mao, Jacky Wai Keung, Yifei Wang, Yihan Liao, Jingyu Zhang
+  - Publish Date: 2026.11.04
+  - Code: [Bug2Scenario](https://github.com/YgcCoder/Bug2Sce)
+  - Task: Reasoning
+  - Summary：
+    - Bug2Scenario is a root-cause-guided post-fuzzing framework that extracts root-cause patterns from scenario data, traces, and oracle evidence to convert autonomous driving system failures into reusable regression scenarios.
+    - It uses an LLM to propose semantic variations over actors, missions, routes, and weather, while deterministic rules construct DriveFuzz-compatible scenarios and execution evidence plus manual review assess preservation.
+    - Under matched seeds, six LLM backbones, candidate budget, and execution pipeline, it improves strict preservation by 6.7 percentage points and boundary-inclusive preservation by 10.6 points, with feedback and seed-level stopping helping avoid further API calls and simulator runs.
+
+- [DSRS: Teaching MLLMs to Perceive, Reason, and Segment in Complex Driving Scenes](https://arxiv.org/abs/2611.06160)
+  - Sicen Guo, Zhengfei Song, Kuanhsun Chen, Xu Huang, Ping Zhong, Wei Ye, Shaoyi Du, Rui Fan
+  - Publish Date: 2026.11.04
+  - Task: Reasoning
+  - Summary：
+    - Introduces driving scene reasoning segmentation (DSRS), a scene-specific task requiring models to interpret implicit instructions, infer spatial relations, detect potential risks, handle challenging conditions, and comprehend traffic rules to generate accurate segmentation masks.
+    - Establishes a benchmark dataset for DSRS and proposes DSRS-Net, which infuses geometric features for deeper reasoning segmentation without compromising the original multimodal fusion mechanism.
+    - Demonstrates superior performance in driving scene reasoning segmentation and other language-driven segmentation tasks across various public datasets.
+
+- [MotoVerse: A Benchmark for Predictive Perception of Motorized Two-Wheelers in Dense Unstructured Traffic](https://arxiv.org/abs/2611.06007)
+  - Varun A. Paturkar, Shankar Gangisetty, C. V. Jawahar
+  - Publish Date: 2026.11.04
+  - Code: [MotoVerse](https://github.com/VarunIIITH/MotoVerse)
+  - Task: Prediction
+  - Datasets: [MotoVerse](https://github.com/VarunIIITH/MotoVerse)
+  - Summary：
+    - MotoVerse is a benchmark for predictive perception from the ego-centric perspective of motorized two-wheelers in dense, unstructured traffic.
+    - It contains 949 maneuver clips and trajectory annotations for over 31,000 surrounding road agents, including more than 16,000 MTWs, supporting Ego-Rider Maneuver Anticipation and Traffic Agent Trajectory Prediction.
+    - The benchmark evaluates conventional prediction models, general-purpose and driving-specific VLMs, and vision-language-action models, with a challenge taxonomy covering dynamic ego-motion, weak traffic structure, and contextual occlusion.
+
+- [Jev with Foresight: Safe Language-Guided Autonomous Driving via a Language World Model](https://arxiv.org/abs/2611.05448)
+  - Yansong Qu, Jiancong Chen, Samuel Labi
+  - Publish Date: 2026.11.03
+  - Project Page: [Jev-AD](https://ys-qu.github.io/jev-ad-website)
+  - Task: Planning
+  - Summary：
+    - Jev-AD pairs Jev, a typed decision model that answers predefined questions with probabilities, with a language world model that predicts nearby vehicle motion over the next two seconds for candidate actions.
+    - The world model's predictions are turned into foreseen consequences that Jev compares for safe language-guided driving decisions.
+    - In simulated highway merging and replayed NGSIM episodes, foresight reduces collision rates from 26.0% to 2.4% and from 48.2% to 2.8%, respectively, and Jev-AD achieves passenger intent in 93% of free-form command trials.
+
+- [Should the Action Expert Train the VLM? Action-Token Supervision and Gradient Routing in Mixture-of-Transformer VLAs](https://arxiv.org/abs/2611.05249)
+  - Asher James Hancock, Boyi Li, Yuxiao Chen, Shuhan Tan, Wenhao Ding, Thomas Tian, Yan Wang, Boris Ivanovic, Marco Pavone
+  - Publish Date: 2026.11.03
+  - Task: End-to-End
+  - Summary：
+    - Disentangles two signals that make VLM key-value representations useful for a flow-matching action expert in VLA models: gradients backpropagated from the expert's loss (coupling) versus supervision on discrete action tokens, evaluated in autonomous driving and manipulation.
+    - In open-loop driving, gradient insulation is competitive with coupling when action tokens are supervised, but without action-token supervision coupling reduces trajectory-prediction error by roughly 25%.
+    - When both components are trained jointly from the outset, coupling improves closed-loop driving route progress by approximately 17% with action-token supervision and 40% without it, and similarly improves robot manipulation, challenging insulation as a default VLA training recipe.
+
+- [Scene-Adaptive Readout and Decoding in Diffusion Driving VLAs](https://arxiv.org/abs/2611.02076)
+  - Seungjun Yu, Jiho Choi, Inha Kang, Hojun Choi, Seungwook Kim, Hyunjung Shim
+  - Publish Date: 2026.11.01
+  - Code: [SARD](https://github.com/sjyu001/SARD)
+  - Task: Planning
+  - Datasets: [nuScenes](https://www.nuscenes.org/)
+  - Summary：
+    - Proposes a scene-adaptive readout and decoding framework for diffusion driving vision-language-action models, motivated by a depth-decoding dissociation and scene-dependent readout preferences.
+    - Uses a scene-conditioned readout MoE to combine trajectory predictions from layer-specific late-layer representations after one backbone sweep, with adaptive decoding only when required by the scene.
+    - Improves validation RFS by up to 0.56, achieves up to 6.0× end-to-end speedup on Waymo E2E, and consistently reduces trajectory error on nuScenes.
+
+- [Safety4DM: A Vision-Language Framework for Risk-Aware Dynamic Maps in Vehicle-Road-Cloud Collaborative Driving](https://arxiv.org/abs/2611.01996)
+  - Zhengshu Zhou, Shaoyu Wang, Lu Tao, Xinhui Hu, Jiaqi Gu, Tingting Zhao
+  - Publish Date: 2026.11.01
+  - Task: Perception
+  - Summary：
+    - Safety4DM is a safety-oriented language system for vehicle-road-cloud dynamic maps, with the RoadRisk dataset covering four road condition types and four risk levels.
+    - It fine-tunes a vision-language model for road safety risk perception and introduces Safety-aware Step-wise Prompting (SafeStep) as a natural language query interface.
+    - Experiments show compact Qwen3-VL-4B reaches 89.83% risk perception accuracy, while SafeStep achieves over 93% natural language query accuracy with medium and large models across five families.
+
+- [Fewer Tokens, More Answers: Verifiable-Reward Tuning of an Ornith-Style VLM for Multi-View Driving QA](https://arxiv.org/abs/2611.00833)
+  - T N Rickesh, Pranav Vinodh, Sowmya Kamath S
+  - Publish Date: 2026.10.31
+  - Task: VQA
+  - Summary：
+    - GRPO tuning of an Ornith-style VLM for multi-view driving QA on a 400-question development screen with a 256-token cap raises answer extraction from 78.25% to 90.25% and accuracy from 55.50% to 63.75%.
+    - Of 39 wrong-to-correct transitions, 33 begin with unextractable base responses, and the base's 87 unextractable responses all reach the token cap; checkpoint-verified reconstruction at 512 tokens gives +0.75 percentage points versus +8.25 at 256 tokens.
+    - A recovery-enabled pipeline on the full 2,511-question development set reduces mean generated tokens from 108.6 to 47.1 while the paired accuracy interval includes zero gain, with results framed as adaptation of answer delivery under finite budgets and explicit provenance limits.
+
+- [Answer Correction with Verifiable Rewards: A Gemma-Family Study of Multi-View Driving QA](https://arxiv.org/abs/2611.00828)
+  - T N Rickesh, Pranav Vinodh, Sowmya Kamath S
+  - Publish Date: 2026.10.31
+  - Task: VQA
+  - Summary：
+    - Investigates whether post-training gains on multi-camera driving question answering reflect changed selected answers or improved answer extraction, using archived, task-linked WaymoQA evaluations across the Gemma model family.
+    - A matched-harness Gemma-4-12B base/GRPO pair raises accuracy from 73.78% to 75.43% (+1.65 pp, scene-cluster bootstrap interval [+0.84, +2.41]), with 215 improvements and 124 regressions, almost all improvements starting from extractable but incorrect base answers.
+    - Category counts expose a safety asymmetry in which routine perception gains (+5.93 pp) mask a safety-critical hazard prediction regression (-1.82 pp), showing that unweighted outcome rewards can trade off rare edge cases for aggregate accuracy; a separate archived Gemma-31B thinking comparison yields no detected average improvement.
+
+- [STEER: Route-Aware Adaptive Reasoning for Autonomous Driving](https://arxiv.org/abs/2611.00718)
+  - Yangang Zou, Pei Liu, Nan Song, Bozhou Zhang, Mingyu Guo, Jun Ma, Jiankang Deng, Xiatian Zhu, Li Zhang
+  - Publish Date: 2026.10.31
+  - Task: Planning
+  - Datasets: [NAVSIM](https://github.com/autonomousvision/navsim)
+  - Summary：
+    - STEER addresses over-reasoning in vision-language-action models for end-to-end autonomous driving by mitigating excessive chain-of-thought invocation without requiring scene-difficulty annotations.
+    - It introduces routing uncertainty-aware rollout to align routing diversity with model uncertainty and cross-route advantage credit assignment to reinforce optimal routing decisions using environmental rewards.
+    - Experiments on NAVSIM v1/v2 show competitive planning quality and inference-efficiency Pareto performance against state-of-the-art methods.
+
+- [Understanding LLM-Based Bargaining of Driving Agents in Mixed-Autonomy Traffic](https://arxiv.org/abs/2610.41239)
+  - Lingxiao Zhou, Di Chen, Jia Li
+  - Publish Date: 2026.10.30
+  - Task: Reasoning
+  - Summary：
+    - Develops a framework for characterizing and understanding LLM-based population-level bargaining of shared road space between autonomous vehicle (AV) and human-driven vehicle (HV) agents in mixed-autonomy traffic, using controlled experiments that vary traffic density, agent objectives, and traffic-domain knowledge.
+    - Introduces a behavioral taxonomy that jointly characterizes numerical bidding actions and communicative attitudes, and examines inter-agent bargaining dynamics plus private-to-public behavioral transformation.
+    - Finds distinct interaction patterns associated with agreement and breakdown, including greater constructive reciprocity in agreement trials and more frequent conflict escalation in breakdown trials, and shows that private and public communicative attitudes often differ even when numerical bids remain unchanged.
+
+- [How Much Should a VLA Trust Its Reasoning? Step-Level Guidance as a Measured Action-Value Function](https://arxiv.org/abs/2610.40002)
+  - Dabin Seo, Eunhyek Joa
+  - Publish Date: 2026.10.29
+  - Task: Planning
+  - Datasets: [AlpaSim](https://github.com/NVlabs/alpasim)
+  - Summary：
+    - CoC-CFG applies classifier-free guidance between the policy's context and the same context without the reasoning span, with one weight per Euler step controlling how strongly reasoning steers action decoding.
+    - The choice of guidance weight is treated as a Markov decision process with measured action values; Q-adaptive guidance fits these values with small critics and improves the controller conservatively.
+    - The method outperforms fixed weights and online RL in Alpasim and Waymo evaluations, and achieves state-of-the-art rater feedback on the hidden test set with a frozen Alpamayo 1.5 model.
+
+- [RSKD: Grounding Semantic Consistency in Driving VLMs via Distillation](https://arxiv.org/abs/2610.34689)
+  - Chuchu Xie, Yang Zhong, Kangan Qian, Hao Ye, Kun Jiang, Diange Yang
+  - Publish Date: 2026.10.26
+  - Task: VQA
+  - Summary：
+    - RSKD is a semantic-consistency-guided knowledge distillation framework for driving VLMs that routes supervision according to answer-phrase task importance and semantic consistency with teacher predictions.
+    - It localizes task-critical semantic phrases in ground-truth answers and uses phrase-level consistency to balance JSD distillation with ground-truth supervision, emphasizing teacher information only where it is semantically consistent.
+    - RSKD improves over compared student-based baselines on DrivingVQA and LingoQA and remains competitive on MapLMv2.
+
+- [DriveMind: Mind-Evolving Belief Tracking for Closed-Loop Autonomous Driving](https://arxiv.org/abs/2610.32069)
+  - Yan Shi, Kehua Chen, Jiarui Qi, Yihong Tang, Haicheng Liao, Yinhai Wang
+  - Publish Date: 2026.10.23
+  - Task: Planning
+  - Datasets: [Bench2Drive](https://github.com/Thinklab-SJTU/Bench2Drive)
+  - Summary：
+    - DriveMind is an MLLM-based driving framework that maintains multiple hypotheses about a traffic scene simultaneously and updates their weights as new frames arrive, instead of reasoning from scratch and committing to a single explanation at each frame.
+    - Inspired by particle filtering, the framework propagates each hypothesis through a VLM, scores it against the current observation, and resamples to preserve diversity, helping avoid locking onto wrong interpretations in ambiguous scenes.
+    - On Bench2Drive, adding belief tracking to the same driving pipeline raises Driving Score from 68.50 to 81.37 and Success Rate from 41.36% to 54.09%, with the largest gains on ambiguous scenarios such as unsignalized intersections and oncoming-traffic interactions.
+
+- [Measuring the Reasoning-Action Coupling in Driving Vision-Language-Action Models through Counterfactuals](https://arxiv.org/abs/2610.30953)
+  - Gabriel Manalu, Saad Wazir, Thao Do, Seongah Kim, Hyeontaek Hwang, Tolcha Yalew Kidane, Daeyoung Kim
+  - Publish Date: 2026.10.22
+  - Task: Reasoning
+  - Summary：
+    - Applies causal counterfactual interventions to four driving vision-language-action models across different benchmarks to test whether generated reasoning tracks the causes of their trajectories.
+    - Perturbs the models' own reasoning and constructs scene-level counterfactuals via photorealistic removal of key objects named in the reasoning.
+    - Finds that the reasoning presented by these models is weakly coupled to their driving behavior, limiting the explainability these systems are intended to provide.
+
+- [FaultGene: LLM-Assisted Fault-Augmented Test Generation for Hardware-in-the-Loop Validation of Autonomous Driving Systems](https://arxiv.org/abs/2610.29969)
+  - Chaoran Yuan, Fadi Kurdahi
+  - Publish Date: 2026.10.21
+  - Task: End-to-End
+  - Datasets: [CARLA](https://carla.org/)
+  - Summary：
+    - FaultGene is an LLM-assisted framework for automated generation of executable fault-augmented tests for Hardware-in-the-Loop (HIL) fault-resilience validation of autonomous driving systems.
+    - Given a baseline Scenic/CARLA scenario and a structured fault specification, it generates fault-augmented test cases capturing HIL-level fault injection effects, using offline refinement with semantic-consistency checks and execution-level feedback.
+    - The resulting generator produces fault-augmented tests directly at deployment time without manually engineered reference executions or repeated refinement loops.
+
+- [Perceives but Doesn't Brake: A Perception-Action Binding Gap in Reasoning Driving VLAs](https://arxiv.org/abs/2610.28184)
+  - Matteo Cercola, Katie Z Luo, Simone Formentin, Marco Pavone
+  - Publish Date: 2026.10.20
+  - Task: Planning
+  - Summary：
+    - Identifies a perception-action binding gap in reasoning-augmented VLA driving models: hazards are encoded in visual representations, but longitudinal plans are dominated by ego-speed history and respond only weakly to hazard proximity or the model's reasoning trace.
+    - Shows the trajectory generator can brake but may fail due to this gap, and without retraining injects hazard-conditioned energy into the frozen flow-matching sampler of Alpamayo-1.5 to restore the missing coupling at generation time.
+    - With exact obstacle geometry, guidance cuts footprint intrusion from 58.1% to 14.5%, recovers safe braking when sufficient stopping distance remains, eliminates collisions in the braking-relevant closed-loop battery, and reverses plan dependence from ego speed to obstacle range.
+
+- [When Does Experience Memory Help Closed-Loop LLM Driving Agents? A Controlled Evaluation with Resampled Warmup Pools, Token-Matched Fillers, and Audited Baselines](https://arxiv.org/abs/2610.27714)
+  - Yingxin Jia, Xuanyi Li
+  - Publish Date: 2026.10.20
+  - Task: Control
+  - Summary：
+    - The paper presents a controlled evaluation of when experience memory helps a closed-loop LLM driving agent on an audited HighwayEnv testbed.
+    - It treats the warmup pool as a resampled random factor and adds token-matched irrelevant-filler controls, oracle-certified diagnostics, caution-pricing metrics, and quantified audits of baseline ports.
+    - The evaluation finds that headline memory gains depend on the warmup draw, no tested retrieval design exceeds token-matched filler, representational sophistication is not robustly operative, and baseline port quality can silently invert conclusions.
+
+- [Cartender: Verifiable Language-Conditioned Driving by Learning the Drives Not Taken](https://arxiv.org/abs/2610.26390)
+  - Zhiwen Chen, Benjin Zhu, Yan Xie, Jun Ma
+  - Publish Date: 2026.10.19
+  - Task: Planning
+  - Summary：
+    - Cartender learns from counterfactual branches to construct matched and mismatched instruction-action pairs from real recordings without a simulator.
+    - It uses a learned scene-language compatibility score to regulate language conditioning and a reward-trained language residual to re-rank generated trajectory candidates.
+    - On WOD-E2E, Cartender improves same-scene paired instruction success and RFS while reducing infeasible-instruction execution compared with matched-only imitation.
+
+- [Think Densely, Act Sparsely: Latent Expert Cognitive Chains for Vision-Language-Action Autonomous Driving](https://arxiv.org/abs/2610.25734)
+  - Jie Wang, Guang Li, Zhijian Huang, Jinlong Li, Chenxu Dang, Hangjun Ye, Yahong Han, Long Chen
+  - Publish Date: 2026.10.19
+  - Task: End-to-End
+  - Summary：
+    - Proposes LECDrive, a Vision-Language-Action autonomous driving framework that implements the "Think Densely, Act Sparsely" paradigm by embedding a progressive chain of latent expert cognition within the VLA model.
+    - Uses compact task-specific latent tokens to internalize dense visual, semantic, and geometric knowledge from foundational vision models including DINOv3, SAM3, and DepthAnything3, with curriculum-style supervision.
+    - Demonstrates consistent improvements across autonomous driving benchmarks for object perception, state prediction, and trajectory planning.
+
+- [Scene-Adaptive VLA: Efficient Autonomous Driving via Dynamic Layer Routing](https://arxiv.org/abs/2610.24590)
+  - Yujia Yang, Quan Yuan, Jiawei Fan, Yang Li, Tiange Fu, Xiaoyuan Fu, Guiyang Luo, Jinglin Li
+  - Publish Date: 2026.10.17
+  - Code: [Scene-Adaptive VLA](https://github.com/yang-luvu/Scene-Adaptive-VLA)
+  - Task: End-to-End
+  - Datasets: [Bench2Drive](https://github.com/Thinklab-SJTU/Bench2Drive)
+  - Summary：
+    - Proposes Scene-Adaptive VLA, an efficient framework that uses dynamic layer routing to adjust active parameters based on real-time driving scenes.
+    - Characterizes model-perceived scene complexity through frame-level temporal scene variations and decision deviations, encoding this into scene-aware tokens alongside two specialized queries.
+    - A budget-conditioned layer routing mechanism allocates the active parameter ratio and selects layer combinations, reducing inference-time computational overhead by 53.5% on Bench2Drive with negligible degradation in driving and language capabilities.
+
+- [STRIDE: Evaluating Spatiotemporal Reasoning in Driving Edge Cases](https://arxiv.org/abs/2610.22795)
+  - Lieqi Liu, Rui gao, Jia-Chen Gu, Wenbo Hu, Zhaobin Mo, Ahmadreza Moradipari, Nejib Ammar, Wei Wang, Nanyun Peng
+  - Publish Date: 2026.10.16
+  - Project Page: [STRIDE](https://pluslabnlp.github.io/STRIDE/)
+  - Task: Reasoning
+  - Summary：
+    - Introduces STRIDE, an object-centric benchmark for long-tail, safety-critical driving scenarios covering six task families: spatial perception, spatial understanding, temporal memory, temporal extrapolation, trajectory prediction, and scene-context awareness.
+    - Pairs multiple-choice questions probing individual spatiotemporal judgments with free-form visual question answering requiring detailed scene explanations and justifications of driving decisions.
+    - Evaluates 12 proprietary, open-weight, and driving-specialized models, with the best performer reaching only 43.4% average multiple-choice accuracy versus an approximately 20% random-choice baseline, exposing safety-critical spatiotemporal reasoning limitations.
+
 - [SafeDriveVLA: Navigation-Conditioned World Model Dreaming for Conflict-Aware End-to-End Autonomous Driving](https://arxiv.org/abs/2610.20609)
   - Shaoyuan Xie, Zihan Zhang, Jingxuan Wang, Jiashu Qu, Xiaoqing Liang, Lingdong Kong, Junchi Lu, Henrik I. Christensen, Qi Alfred Chen
   - Publish Date: 2026.10.14
